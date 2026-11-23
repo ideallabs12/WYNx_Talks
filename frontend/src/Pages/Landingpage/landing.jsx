@@ -155,20 +155,6 @@ const GALLERY_IMAGES = [ Galleryhome, Galleryhome6, Galleryhome5, Galleryhome4, 
 const SPEAKER_IMAGES = SPEAKERS;
 
 /* ─── Icon helpers ───────────────────────────────────────────────── */
-function PlayIcon() {
-  return (
-    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-      <polygon points="5 3 19 12 5 21 5 3" strokeLinejoin="round" strokeLinecap="round" />
-    </svg>
-  );
-}
-function PeopleIcon() {
-  return (
-    <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
-    </svg>
-  );
-}
 function StarIcon() {
   return (
     <svg width="13" height="13" fill="#c9a84c" viewBox="0 0 24 24">
@@ -448,6 +434,16 @@ function SpeakersSection() {
   );
 }
 
+const HERO_DOTS = Array.from({ length: 36 }, (_, i) => {
+  const isSway = i % 3 === 0;
+  const isBig = i % 7 === 0;
+  const s = isBig ? 6 : 2 + (i % 4) * 0.8;
+  const x = 38 + ((i * 17) % 60);
+  const d = 10 + (i % 10) * 1.4;
+  const t = -((i * 1.9) % 24);
+  return { id: i, isSway, s, x, d, t };
+});
+
 /* ─── Page ───────────────────────────────────────────────────────── */
 export default function WYNxLanding() {
   const navigate = useNavigate();
@@ -458,8 +454,25 @@ export default function WYNxLanding() {
 
       <div style={{ height: 68 }} />
       <section className="wy-hero">
-        <div className="wy-hero-glow wy-hero-glow-1" />
-        <div className="wy-hero-glow wy-hero-glow-2" />
+        <div className="wy-hero-sweep" />
+        <div className="wy-hero-blob wy-hero-blob--1" />
+        <div className="wy-hero-blob wy-hero-blob--2" />
+        <div className="wy-hero-blob wy-hero-blob--3" />
+        <div className="wy-hero-dots" aria-hidden="true">
+          {HERO_DOTS.map((dot) => (
+            <span
+              key={dot.id}
+              className={`wy-hero-dot${dot.isSway ? " sway" : ""}`}
+              style={{
+                "--x": `${dot.x}%`,
+                "--s": `${dot.s}px`,
+                "--d": `${dot.d}s`,
+                "--t": `${dot.t}s`,
+              }}
+            />
+          ))}
+        </div>
+        <div className="wy-hero-shade" />
 
         <div className="wy-hero-left">
           <div className="wy-hero-badge wy-anim wy-anim-0">
@@ -479,7 +492,7 @@ export default function WYNxLanding() {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </button>
-            <button className="wy-cta-secondary" onClick={() => { document   .getElementById("SpeakerSpotlights")   ?.scrollIntoView({ behavior: "smooth" }); }}>
+            <button className="wy-cta-secondary" onClick={() => { document.getElementById("SpeakerSpotlights")?.scrollIntoView({ behavior: "smooth" }); }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="5 3 19 12 5 21 5 3" />
               </svg>

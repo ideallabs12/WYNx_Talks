@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simple glow hero background</title>
+<style>
+:root{--bg:#021510;--gold:212,146,42;--light:255,214,140;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{margin:0;height:100%;background:var(--bg)}
+.hero{position:relative;overflow:hidden;height:100%;color:#fff;font-family:Georgia,'Times New Roman',serif;
+background:radial-gradient(110% 90% at 72% 50%,#06261c 0%,var(--bg) 55%,#010a07 100%)}
+
+/* slow rotating light sweep behind the trophy */
+.sweep{position:absolute;top:50%;left:72%;width:120vmax;height:120vmax;margin:-60vmax 0 0 -60vmax;
+background:conic-gradient(from 0deg,transparent 0deg,rgba(var(--gold),.14) 25deg,transparent 60deg,transparent 180deg,rgba(var(--light),.1) 205deg,transparent 240deg);
+-webkit-mask-image:radial-gradient(circle,#000 0%,transparent 55%);mask-image:radial-gradient(circle,#000 0%,transparent 55%);
+animation:spin 60s linear infinite}
+
+/* soft drifting glow blobs */
+.blob{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen}
+.b1{width:38vw;height:38vw;right:4%;top:12%;background:rgba(var(--gold),.34);animation:drift1 16s ease-in-out infinite alternate}
+.b2{width:26vw;height:26vw;right:22%;bottom:4%;background:rgba(var(--light),.16);animation:drift2 20s ease-in-out infinite alternate}
+.b3{width:20vw;height:20vw;right:-2%;bottom:16%;background:rgba(var(--gold),.22);animation:drift1 24s ease-in-out infinite alternate-reverse}
+
+/* a few rising gold dots */
+.dot{position:absolute;bottom:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgb(var(--light));box-shadow:0 0 calc(var(--s)*2.5) calc(var(--s)*.5) rgba(var(--gold),.7);opacity:0;animation:rise var(--d) linear var(--t) infinite}
+.dot.sway{animation:rise var(--d) linear var(--t) infinite,sway calc(var(--d)/3) ease-in-out var(--t) infinite alternate}
+
+.shade{position:absolute;inset:0;pointer-events:none;
+background:linear-gradient(90deg,rgba(2,21,16,.96) 0%,rgba(2,21,16,.72) 34%,rgba(2,21,16,0) 66%)}
+
+.content{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;max-width:640px}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.1;margin:0 0 1rem}
+h1 em{color:rgb(var(--gold));font-style:normal}
+p{font-family:system-ui,sans-serif;color:rgba(255,255,255,.7);font-size:1.05rem;line-height:1.6;margin:0 0 1.5rem}
+a{align-self:flex-start;background:rgb(var(--gold));color:#fff;font:600 1rem system-ui,sans-serif;padding:.8rem 1.6rem;border-radius:6px;text-decoration:none}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sway{from{margin-left:-14px}to{margin-left:14px}}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(-6vw,5vh) scale(1.15)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(5vw,-6vh) scale(.9)}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}15%{opacity:.9}85%{opacity:.6}100%{transform:translateY(-105vh);opacity:0}}
+
+@media (max-width:768px){
+ .sweep{left:50%}.b1{right:-10%;width:70vw;height:70vw}
+ .shade{background:linear-gradient(180deg,rgba(2,21,16,.5),rgba(2,21,16,.88))}
+}
+@media (prefers-reduced-motion:reduce){.sweep,.blob,.dot{animation:none}.dot{opacity:.5}}
+</style></head><body>
+<section class="hero">
+<div class="sweep"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div id="dots"></div>
+<div class="shade"></div>
+<div class="content">
+<h1>WYNx <em>Award</em> Winning Talks</h1>
+<p>The world’s most celebrated conference for breakthrough thinkers, visionary leaders, and award-winning speakers.</p>
+<a href="#">Explore Talks</a>
+</div>
+</section>
+<script>
+(()=>{
+const box=document.getElementById('dots'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COUNT=matchMedia('(max-width:768px)').matches?26:52;
+for(let i=0;i<COUNT;i++){
+ const d=document.createElement('span');d.className='dot'+(i%3===0?' sway':'');
+ const big=Math.random()<.15,s=big?5+Math.random()*3:1.5+Math.random()*2.5;
+ d.style.setProperty('--x',(40+Math.random()*60)+'%');
+ d.style.setProperty('--s',s+'px');
+ d.style.setProperty('--d',(10+Math.random()*14)+'s');
+ d.style.setProperty('--t',(-Math.random()*24)+'s');
+ if(reduce){d.style.animation='none';d.style.opacity=.2+Math.random()*.6;d.style.bottom=(Math.random()*95)+'%'}
+ box.appendChild(d);
+}
+})();
+</script>
+</body></html>

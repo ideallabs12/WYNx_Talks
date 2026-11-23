@@ -167,7 +167,7 @@
    HERO
 ══════════════════════════════════════════════════════ */
 .wy-hero {
-  background: #0a1a14;
+  background: radial-gradient(110% 90% at 72% 50%, #06261c 0%, #021510 55%, #010a07 100%);
   min-height: 680px;
   display: flex;
   align-items: center;
@@ -177,27 +177,117 @@
   padding: 0 48px;
 }
 
-/* ambient glows */
-.wy-hero-glow {
+/* slow rotating light sweep behind the trophy */
+.wy-hero-sweep {
+  position: absolute;
+  top: 50%;
+  left: 72%;
+  width: 120vmax;
+  height: 120vmax;
+  margin: -60vmax 0 0 -60vmax;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(212, 146, 42, 0.14) 25deg,
+    transparent 60deg,
+    transparent 180deg,
+    rgba(255, 214, 140, 0.1) 205deg,
+    transparent 240deg
+  );
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 55%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 55%);
+  animation: heroSpin 60s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* soft drifting glow blobs */
+.wy-hero-blob {
   position: absolute;
   border-radius: 50%;
+  filter: blur(60px);
+  mix-blend-mode: screen;
   pointer-events: none;
-  animation: glowPulse 5s ease-in-out infinite;
+  z-index: 1;
 }
-.wy-hero-glow-1 {
-  width: 600px;
-  height: 600px;
-  background: radial-gradient(circle, rgba(200,146,42,0.13) 0%, transparent 70%);
-  top: -160px;
-  left: -100px;
+.wy-hero-blob--1 {
+  width: 38vw;
+  height: 38vw;
+  right: 4%;
+  top: 12%;
+  background: rgba(212, 146, 42, 0.34);
+  animation: heroDrift1 16s ease-in-out infinite alternate;
 }
-.wy-hero-glow-2 {
-  width: 480px;
-  height: 480px;
-  background: radial-gradient(circle, rgba(200,146,42,0.09) 0%, transparent 70%);
-  bottom: -120px;
-  right: 38%;
-  animation-delay: 2.5s;
+.wy-hero-blob--2 {
+  width: 26vw;
+  height: 26vw;
+  right: 22%;
+  bottom: 4%;
+  background: rgba(255, 214, 140, 0.16);
+  animation: heroDrift2 20s ease-in-out infinite alternate;
+}
+.wy-hero-blob--3 {
+  width: 20vw;
+  height: 20vw;
+  right: -2%;
+  bottom: 16%;
+  background: rgba(212, 146, 42, 0.22);
+  animation: heroDrift1 24s ease-in-out infinite alternate-reverse;
+}
+
+/* rising gold dots */
+.wy-hero-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+.wy-hero-dot {
+  position: absolute;
+  bottom: -10px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: rgb(255, 214, 140);
+  box-shadow: 0 0 calc(var(--s) * 2.5) calc(var(--s) * 0.5) rgba(212, 146, 42, 0.7);
+  opacity: 0;
+  animation: heroRise var(--d) linear var(--t) infinite;
+}
+.wy-hero-dot.sway {
+  animation: heroRise var(--d) linear var(--t) infinite, heroSway calc(var(--d) / 3) ease-in-out var(--t) infinite alternate;
+}
+
+/* shade */
+.wy-hero-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(2, 21, 16, 0.96) 0%, rgba(2, 21, 16, 0.72) 34%, rgba(2, 21, 16, 0) 66%);
+  z-index: 1;
+}
+
+@keyframes heroSpin { to { transform: rotate(360deg); } }
+@keyframes heroSway { from { margin-left: -14px; } to { margin-left: 14px; } }
+@keyframes heroDrift1 { from { transform: translate(0, 0) scale(1); } to { transform: translate(-6vw, 5vh) scale(1.15); } }
+@keyframes heroDrift2 { from { transform: translate(0, 0) scale(1.1); } to { transform: translate(5vw, -6vh) scale(0.9); } }
+@keyframes heroRise {
+  0%   { transform: translateY(0); opacity: 0; }
+  15%  { opacity: 0.9; }
+  85%  { opacity: 0.6; }
+  100% { transform: translateY(-105vh); opacity: 0; }
+}
+
+@media (max-width: 768px) {
+  .wy-hero-sweep { left: 50%; }
+  .wy-hero-blob--1 { right: -10%; width: 70vw; height: 70vw; }
+  .wy-hero-shade { background: linear-gradient(180deg, rgba(2, 21, 16, 0.5), rgba(2, 21, 16, 0.88)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wy-hero-sweep, .wy-hero-blob, .wy-hero-dot { animation: none; }
+  .wy-hero-dot { opacity: 0.5; }
 }
 
 /* ── LEFT ── */
@@ -335,6 +425,7 @@
   flex: 0 0 42%;
   max-width: 42%;
   position: relative;
+  z-index: 2;
   min-height: 560px;
   align-self: stretch;
   display: flex;

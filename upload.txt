@@ -1,0 +1,6 @@
+cd ~/projects/WYNx_Talks
+git pull origin main
+cd frontend
+npm run build
+sudo cp -r build/* /var/www/wynx/
+sudo systemctl reload nginx

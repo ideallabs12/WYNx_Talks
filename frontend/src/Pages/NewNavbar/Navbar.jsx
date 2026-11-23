@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import "./Navbar.css";
 import logo from "../Footer/WYNx_logo.png";
 
@@ -15,13 +15,6 @@ const navLinks = [
   },
   {
     label: "Highlights",
-    dropdown: [
-      { label: "Gallery", path: "/gallery" },
-      { label: "Speakers", path: "/speakers" },
-    ],
-  },
-  {
-    label: "Our Addons",
     dropdown: [
       { label: "Gallery", path: "/gallery" },
       { label: "Speakers", path: "/speakers" },
@@ -82,7 +75,7 @@ export default function Navbar() {
           {navLinks.map((item) =>
             item.dropdown ? (
               <div key={item.label} className="wynx-nav-dropdown-wrap">
-                <a href={item.path} className="wynx-nav-link wynx-nav-link--has-dropdown">
+                <span className="wynx-nav-link wynx-nav-link--has-dropdown" style={{ cursor: "pointer" }}>
                   {item.label}
                   <svg
                     className="wynx-nav-chevron"
@@ -98,7 +91,7 @@ export default function Navbar() {
                   >
                     <path d="M6 9l6 6 6-6" />
                   </svg>
-                </a>
+                </span>
                 <div className="wynx-nav-dropdown">
                   <div className="wynx-nav-dropdown-inner">
                     {item.dropdown.map((sub) => (
