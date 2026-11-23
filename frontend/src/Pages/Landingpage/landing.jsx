@@ -439,9 +439,11 @@ const HERO_DOTS = Array.from({ length: 36 }, (_, i) => {
   const isBig = i % 7 === 0;
   const s = isBig ? 6 : 2 + (i % 4) * 0.8;
   const x = 38 + ((i * 17) % 60);
+  const spread = i % 2 === 0 ? 25 : 35;
+  const xm = 50 + (((i * 19) % (spread * 2)) - spread);
   const d = 10 + (i % 10) * 1.4;
   const t = -((i * 1.9) % 24);
-  return { id: i, isSway, s, x, d, t };
+  return { id: i, isSway, s, x, xm, d, t };
 });
 
 /* ─── Page ───────────────────────────────────────────────────────── */
@@ -452,7 +454,7 @@ export default function WYNxLanding() {
 
       <Navbar />
 
-      <div style={{ height: 68 }} />
+      <div className="wy-nav-spacer" style={{ height: 68 }} />
       <section className="wy-hero">
         <div className="wy-hero-sweep" />
         <div className="wy-hero-blob wy-hero-blob--1" />
@@ -465,6 +467,7 @@ export default function WYNxLanding() {
               className={`wy-hero-dot${dot.isSway ? " sway" : ""}`}
               style={{
                 "--x": `${dot.x}%`,
+                "--xm": `${dot.xm}%`,
                 "--s": `${dot.s}px`,
                 "--d": `${dot.d}s`,
                 "--t": `${dot.t}s`,
@@ -479,21 +482,41 @@ export default function WYNxLanding() {
             {/* <span className="wy-hero-badge-dot" /> */}
             EVERY WIN HAS A STORY TO TALK
           </div>
-          <h1 className="wy-hero-title wy-anim wy-anim-1">
-            WYNx <span className="wy-accent">Award Winning</span> Talks
-          </h1>
+
+          <div className="wy-hero-heading-row">
+            <h1 className="wy-hero-title wy-anim wy-anim-1">
+              <span className="wy-hero-title-line">
+                <span className="wy-title-white">WYNx</span>{" "}
+                <span className="wy-title-gold">Award</span>
+              </span>{" "}
+              <span className="wy-hero-title-line">
+                <span className="wy-title-gold">Winning</span>{" "}
+                <span className="wy-title-white">Talks</span>
+              </span>
+            </h1>
+
+            {/* 7 Years Emblem */}
+            <div className="wy-hero-logo-mid">
+              <img
+                src={midLogo}
+                alt="7 Years of Excellence"
+                className="wy-hero-logo-img wy-anim wy-anim-2"
+              />
+            </div>
+          </div>
+
           <p className="wy-hero-sub wy-anim wy-anim-2">
             The world's most celebrated conference for breakthrough thinkers, visionary leaders, and award-winning speakers. Inspire. Connect. Transform.
           </p>
           <div className="wy-hero-actions wy-anim wy-anim-3">
             <button className="wy-cta-primary" onClick={() => navigate("/conferences")}>
               Explore Talks
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </button>
             <button className="wy-cta-secondary" onClick={() => { document.getElementById("SpeakerSpotlights")?.scrollIntoView({ behavior: "smooth" }); }}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                 <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
               Watch Highlights
@@ -510,15 +533,6 @@ export default function WYNxLanding() {
               </div>
             ))}
           </div>
-        </div>
-
-        {/* middle logo (between hero text and trophy) */}
-        <div className="wy-hero-logo-mid">
-          <img
-            src={midLogo}
-            alt="Partner Logo"
-            className="wy-hero-logo-img wy-anim wy-anim-2"
-          />
         </div>
 
         <div className="wy-hero-right wy-anim wy-anim-2">

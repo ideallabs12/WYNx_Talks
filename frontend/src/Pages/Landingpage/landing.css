@@ -524,11 +524,26 @@
   transform: scale(1.04);
 }
 
+/* ─── Hero Heading Row & Title Typography ─── */
+.wy-hero-heading-row {
+  position: relative;
+  width: 100%;
+}
+.wy-hero-title-line {
+  display: inline;
+}
+.wy-title-white {
+  color: #fff;
+}
+.wy-title-gold {
+  color: #c8922a;
+}
+
 /* ── Middle logo between hero text and trophy ── */
 .wy-hero-logo-mid {
   position: absolute;
   top: 30%;            
-  left: 49%;           /* 👈 horizontal position: smaller = toward text, larger = toward trophy */
+  left: 84.5%;         /* 84.5% of 58% = ~49% of hero container width */
   transform: translate(-50%, -50%);
   z-index: 3;
   display: flex;
@@ -1378,44 +1393,259 @@
   }
   .wy-nav-links.open { display: flex; }
 
+  .wy-nav-spacer {
+    height: 64px !important;
+  }
+
   .wy-hero {
     flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     min-height: auto;
-    padding: 0;
+    padding: 24px 20px 48px;
+    text-align: left;
+    overflow: hidden;
   }
+
+  /* Sweep & Glow adjustments for mobile */
+  .wy-hero-sweep {
+    left: 50%;
+    top: 55%;
+    width: 140vmax;
+    height: 140vmax;
+    margin: -70vmax 0 0 -70vmax;
+    opacity: 0.8;
+  }
+
+  .wy-hero-blob--1 {
+    right: -20%;
+    top: 5%;
+    width: 80vw;
+    height: 80vw;
+  }
+
+  .wy-hero-blob--2 {
+    left: -20%;
+    bottom: 10%;
+    width: 70vw;
+    height: 70vw;
+  }
+
+  .wy-hero-shade {
+    background: radial-gradient(circle at 50% 30%, rgba(2, 21, 16, 0.4) 0%, rgba(2, 21, 16, 0.92) 80%);
+  }
+
+  /* Floating particles on mobile rise from center around the trophy */
+  .wy-hero-dot {
+    left: var(--xm, 50%);
+  }
+
+  /* Hero Content Area */
   .wy-hero-left {
     flex: none;
     max-width: 100%;
-    padding: 48px 20px 32px;
-    order: 3;
+    width: 100%;
+    padding: 0;
+    order: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    z-index: 2;
   }
+
+  .wy-hero-badge {
+    align-self: flex-start;
+    margin: 0 0 16px 0;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: #d4922a;
+    background: rgba(200, 146, 42, 0.08);
+    border: 1px solid rgba(200, 146, 42, 0.45);
+    border-radius: 100px;
+  }
+
+  /* Headline & 7 Years Emblem Row (Side by Side) */
+  .wy-hero-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+
+  .wy-hero-title {
+    flex: 1;
+    margin: 0;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 7.5vw, 36px);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  .wy-hero-title-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .wy-title-white {
+    color: #ffffff;
+    font-weight: 800;
+  }
+
+  .wy-title-gold {
+    color: #c8922a;
+    font-weight: 800;
+    text-shadow: 0 0 24px rgba(200, 146, 42, 0.35);
+  }
+
+  /* 7 Years Emblem on right of headline */
+  .wy-hero-logo-mid {
+    position: static;
+    transform: none;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    z-index: 2;
+  }
+
+  .wy-hero-logo-img {
+    width: clamp(75px, 20vw, 92px);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 16px rgba(200, 146, 42, 0.45));
+  }
+
+  /* Description */
+  .wy-hero-sub {
+    text-align: left;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.72);
+    margin: 0 0 22px 0;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  /* CTA Buttons (Side by Side Row) */
+  .wy-hero-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 24px 0;
+  }
+
+  .wy-hero-actions .wy-cta-primary {
+    background: #d4922a;
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 4px 18px rgba(212, 146, 42, 0.35);
+    flex: none;
+    width: auto;
+  }
+
+  .wy-hero-actions .wy-cta-secondary {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(212, 146, 42, 0.55);
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-size: 13.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: none;
+    width: auto;
+  }
+
+  /* Stats are hidden on mobile hero to match reference design */
+  .wy-hero-stats {
+    display: none;
+  }
+
+  /* Trophy Section (Positioned Directly Below Hero Content) */
   .wy-hero-right {
     flex: none;
     max-width: 100%;
     width: 100%;
-    min-height: 280px;
-    order: 1;
-  }
-  .wy-hero-right::before { display: none; }
-  .wy-hero-trophy-wrap { height: 300px; }
-  .wy-hero-trophy-img { max-width: 220px; width: 80%; }
-  .wy-trophy-glow-ring--outer { width: 240px; height: 240px; }
-  .wy-trophy-glow-ring--inner { width: 170px; height: 170px; }
-  .wy-trophy-ground-glow { width: 150px; height: 36px; }
-
-  /* middle logo — mobile: sits between trophy and text */
-  .wy-hero-logo-mid {
-    position: static;
-    transform: none;
+    min-height: auto;
     order: 2;
-    padding: 8px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    padding: 0;
+    position: relative;
+    z-index: 2;
   }
-  .wy-hero-logo-img { width: 110px; }
 
-  .wy-hero-sub { font-size: 14px; }
-  .wy-hero-stats { flex-wrap: wrap; gap: 20px; padding-top: 24px; }
-  .wy-hero-stat { padding-right: 0; }
-  .wy-hero-stat-divider { display: none; }
+  .wy-hero-trophy-wrap {
+    height: 330px;
+    width: 100%;
+    max-width: 360px;
+    margin-left: 0;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .wy-hero-trophy-img {
+    max-width: 230px;
+    width: 80%;
+    height: 280px;
+    object-fit: contain;
+    filter:
+      drop-shadow(0 0 35px rgba(200, 146, 42, 0.70))
+      drop-shadow(0 0 80px rgba(200, 146, 42, 0.35))
+      drop-shadow(0 16px 36px rgba(0, 0, 0, 0.90))
+      brightness(1.1)
+      contrast(1.06);
+  }
+
+  .wy-trophy-glow-ring--outer {
+    width: 280px;
+    height: 280px;
+    border-width: 1px;
+    border-color: rgba(200, 146, 42, 0.22);
+  }
+
+  .wy-trophy-glow-ring--inner {
+    width: 200px;
+    height: 200px;
+    border-width: 1px;
+    border-color: rgba(200, 146, 42, 0.32);
+  }
+
+  .wy-trophy-ground-glow {
+    width: 210px;
+    height: 45px;
+    bottom: 25px;
+    background: radial-gradient(ellipse at center, rgba(200, 146, 42, 0.60) 0%, transparent 70%);
+    filter: blur(14px);
+  }
 
   .wy-services { padding: 64px 0; }
   .wy-services-inner { flex-direction: column; gap: 40px; }
@@ -1465,9 +1695,10 @@
 }
 
 @media (max-width: 480px) {
-  .wy-hero-title { font-size: 34px; }
-  .wy-hero-actions { flex-direction: column; align-items: flex-start; }
-  .wy-cta-primary, .wy-cta-secondary { width: 100%; justify-content: center; }
+  .wy-hero {
+    padding: 20px 16px 40px;
+  }
+
   .wy-services-grid { grid-template-columns: 1fr; }
 
   /* Gallery — small mobile: 1 col */
@@ -1482,6 +1713,55 @@
   .wy-gal-item:nth-child(5),
   .wy-gal-item:nth-child(6),
   .wy-gal-item:nth-child(7) { display: none; }
+}
+
+@media (max-width: 375px) {
+  .wy-hero {
+    padding: 18px 14px 36px;
+  }
+
+  .wy-hero-title {
+    font-size: 26px;
+  }
+
+  .wy-hero-logo-img {
+    width: 68px;
+  }
+
+  .wy-hero-actions {
+    gap: 8px;
+  }
+
+  .wy-hero-actions .wy-cta-primary,
+  .wy-hero-actions .wy-cta-secondary {
+    padding: 10px 13px;
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .wy-hero-trophy-wrap {
+    height: 280px;
+  }
+
+  .wy-hero-trophy-img {
+    max-width: 195px;
+    height: 235px;
+  }
+
+  .wy-trophy-glow-ring--outer {
+    width: 235px;
+    height: 235px;
+  }
+
+  .wy-trophy-glow-ring--inner {
+    width: 165px;
+    height: 165px;
+  }
+
+  .wy-trophy-ground-glow {
+    width: 160px;
+    height: 35px;
+  }
 }
 
 /* Spotlights responsive */

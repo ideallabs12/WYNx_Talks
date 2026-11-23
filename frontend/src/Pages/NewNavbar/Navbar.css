@@ -562,6 +562,14 @@
 
   .wynx-nav-hamburger {
     display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(200, 146, 42, 0.05);
+    border: 1px solid rgba(200, 146, 42, 0.4);
+    border-radius: 9px;
+    padding: 0;
   }
 
   .wynx-nav-drawer {
@@ -569,8 +577,9 @@
   }
 
   .wynx-nav-inner {
-    height: 62px;
+    height: 64px;
     padding: 0 20px;
+    gap: 12px;
   }
 
   .wynx-nav-logo-img {
@@ -578,12 +587,27 @@
   }
 
   .wynx-nav-logo-name {
-    font-size: 18px;
+    font-size: 19px;
   }
 
   .wynx-nav-logo-divider {
-    height: 28px;
+    height: 26px;
     margin: 0 10px;
+    display: block;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(200, 146, 42, 0.65) 30%,
+      rgba(200, 146, 42, 0.65) 70%,
+      transparent 100%
+    );
+  }
+
+  .wynx-nav-logo-sub {
+    display: block;
+    font-size: 7px;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.45);
   }
 }
 
@@ -593,12 +617,59 @@
   }
 }
 
-@media (max-width: 400px) {
-  .wynx-nav-logo-sub {
-    display: none;
+@media (max-width: 480px) {
+  .wynx-nav-inner {
+    padding: 0 16px;
+  }
+
+  .wynx-nav-logo-name {
+    font-size: 17.5px;
+    letter-spacing: 1.8px;
+  }
+
+  .wynx-nav-logo-img {
+    height: 36px;
   }
 
   .wynx-nav-logo-divider {
-    display: none;
+    height: 24px;
+    margin: 0 8px;
+    display: block;
+  }
+
+  .wynx-nav-logo-sub {
+    display: block;
+    font-size: 6.5px;
+    letter-spacing: 1.8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .wynx-nav-inner {
+    padding: 0 12px;
+  }
+
+  .wynx-nav-logo-name {
+    font-size: 16px;
+    letter-spacing: 1.2px;
+  }
+
+  .wynx-nav-logo-img {
+    height: 32px;
+  }
+
+  .wynx-nav-logo-divider {
+    height: 22px;
+    margin: 0 6px;
+  }
+
+  .wynx-nav-logo-sub {
+    font-size: 6px;
+    letter-spacing: 1.4px;
+  }
+
+  .wynx-nav-hamburger {
+    width: 36px;
+    height: 36px;
   }
 }

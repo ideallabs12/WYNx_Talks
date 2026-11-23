@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.33fa86e2.css",
-    "main.js": "/static/js/main.271cff17.js",
+    "main.css": "/static/css/main.ddefc4ca.css",
+    "main.js": "/static/js/main.e6ca3302.js",
     "static/js/488.7213179a.chunk.js": "/static/js/488.7213179a.chunk.js",
     "static/media/WYNx Dubai Brochure.pdf": "/static/media/WYNx Dubai Brochure.4568fb8f1e59ac2f6964.pdf",
     "static/media/WYNx Paris Brocher.pdf": "/static/media/WYNx Paris Brocher.b7385233563674be275c.pdf",
@@ -149,12 +149,12 @@
     "static/media/Paul Peters.jpeg": "/static/media/Paul Peters.bf7417c24db0f6e7bb8c.jpeg",
     "static/media/Christine Forment.jpg": "/static/media/Christine Forment.d3206c6a71524e872eec.jpg",
     "index.html": "/index.html",
-    "main.33fa86e2.css.map": "/static/css/main.33fa86e2.css.map",
-    "main.271cff17.js.map": "/static/js/main.271cff17.js.map",
+    "main.ddefc4ca.css.map": "/static/css/main.ddefc4ca.css.map",
+    "main.e6ca3302.js.map": "/static/js/main.e6ca3302.js.map",
     "488.7213179a.chunk.js.map": "/static/js/488.7213179a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.33fa86e2.css",
-    "static/js/main.271cff17.js"
+    "static/css/main.ddefc4ca.css",
+    "static/js/main.e6ca3302.js"
   ]
 }
