@@ -335,6 +335,210 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
+  align-items: stretch;
+}
+
+/* ── Highlighted Podcast Card ────────────────────────────────── */
+.wy-card.wy-card--podcast {
+  border: 1.5px solid rgba(200, 146, 42, 0.72);
+  box-shadow: 0 8px 30px rgba(200, 146, 42, 0.16);
+  background: linear-gradient(180deg, #ffffff 0%, #fdfaf3 100%);
+}
+.wy-card.wy-card--podcast:hover {
+  border-color: #c8922a;
+  box-shadow: 0 14px 40px rgba(200, 146, 42, 0.28);
+}
+
+.wy-card-img-overlay--podcast {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 26, 20, 0.25) 0%, rgba(10, 26, 20, 0.65) 100%);
+  pointer-events: none;
+}
+
+.wy-podcast-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, #c8922a 0%, #dfb04c 100%);
+  color: #0a1a14;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 100px;
+  box-shadow: 0 4px 14px rgba(200, 146, 42, 0.45);
+}
+
+.wy-podcast-loc-pill {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(10, 26, 20, 0.78);
+  border: 1px solid rgba(200, 146, 42, 0.4);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.wy-podcast-inline-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(200, 146, 42, 0.13);
+  border: 1px solid rgba(200, 146, 42, 0.35);
+  color: #9e6f18;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 100px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.wy-podcast-cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.wy-podcast-schedule-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 14px;
+  background: linear-gradient(135deg, #c8922a 0%, #b07820 100%);
+  color: #fff;
+  border: none;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 16px rgba(200, 146, 42, 0.34);
+  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.wy-podcast-schedule-btn:hover {
+  background: linear-gradient(135deg, #d89f32 0%, #b87e22 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(200, 146, 42, 0.45);
+  color: #fff;
+}
+
+.wy-podcast-details-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 38px;
+  padding: 9px 14px;
+  background: #fff;
+  color: #1e3a2f;
+  border: 1.5px solid rgba(30, 58, 47, 0.26);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+.wy-podcast-details-btn:hover {
+  background: #1e3a2f;
+  border-color: #1e3a2f;
+  color: #c8922a;
+  transform: translateY(-1px);
+}
+
+/* ── Past Events Section & Badge ─────────────────────────────── */
+.ce-past-divider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 56px 0 28px;
+  padding-top: 40px;
+  border-top: 1px solid #dfd9ce;
+  flex-wrap: wrap;
+}
+
+.ce-past-heading-wrap .wy-section-eyebrow {
+  color: #7a7365;
+  margin-bottom: 6px;
+}
+
+.ce-past-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 2.8vw, 32px);
+  font-weight: 800;
+  color: #222;
+  line-height: 1.2;
+}
+
+.ce-past-count-pill {
+  background: #eae5da;
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 100px;
+}
+
+.wy-card.wy-card--past {
+  border-color: #e0dbd1;
+  background: #faf9f6;
+}
+
+.wy-card.wy-card--past .wy-card-img {
+  filter: saturate(0.82);
+}
+
+.wy-card.wy-card--past:hover .wy-card-img {
+  filter: saturate(1);
+}
+
+.wy-past-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  background: rgba(10, 26, 20, 0.86);
+  border: 1px solid rgba(200, 146, 42, 0.55);
+  backdrop-filter: blur(6px);
+  color: #e2b04a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
 }
 
 /* ── Card ────────────────────────────────────────────────────── */
@@ -475,6 +679,31 @@
 }
 .wy-view-details-btn:hover svg {
   transform: translateX(3px);
+}
+
+/* ── Card footer (keeps View Conference & Action row locked at bottom) ── */
+.wy-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.wy-card-footer .wy-view-details-btn {
+  margin-bottom: 0;
+  min-height: 42px;
+}
+
+.wy-card-footer .wy-card-actions {
+  margin-top: 0;
+}
+
+.wy-card-footer .wy-action-btn {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* ── Action buttons row ──────────────────────────────────────── */
