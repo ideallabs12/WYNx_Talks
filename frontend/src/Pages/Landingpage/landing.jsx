@@ -434,6 +434,49 @@ function SpeakersSection() {
   );
 }
 
+const ASSOCIATED_PARTNERS = [
+  { src: `${process.env.PUBLIC_URL}/partner_1.avif`, alt: "SUNY — The State University of New York" },
+  { src: `${process.env.PUBLIC_URL}/partner_2.avif`, alt: "UCC — University College Cork, Ireland" },
+  { src: `${process.env.PUBLIC_URL}/partner_3.avif`, alt: "CityU — City University of Hong Kong" },
+  { src: `${process.env.PUBLIC_URL}/partner_4.avif`, alt: "Peercite Publishers Open Access" },
+];
+
+/* ─── Associated Partners Section ────────────────────────────────── */
+function AssociatedPartnersSection() {
+  return (
+    <section className="wy-partners-section">
+      <div className="wy-partners-glow" aria-hidden="true" />
+      <div className="wy-container">
+        <div className="wy-partners-header">
+          <div className="wy-section-eyebrow">GLOBAL COLLABORATIONS</div>
+          <h2 className="wy-partners-title">
+            Our Associated <span className="wy-accent">Partners</span>
+          </h2>
+          <div className="wy-partners-divider" />
+          <p className="wy-partners-sub">
+            Collaborating with distinguished global institutions and academic publishers committed to excellence, leadership, and impact.
+          </p>
+        </div>
+
+        <div className="wy-partners-grid">
+          {ASSOCIATED_PARTNERS.map((partner, i) => (
+            <div className="wy-partner-card" key={i}>
+              <div className="wy-partner-logo-box">
+                <img
+                  src={partner.src}
+                  alt={partner.alt}
+                  className="wy-partner-logo-img"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const HERO_DOTS = Array.from({ length: 36 }, (_, i) => {
   const isSway = i % 3 === 0;
   const isBig = i % 7 === 0;
@@ -637,6 +680,7 @@ export default function WYNxLanding() {
       <ConferenceBanner />
       <GallerySection />
       <SpeakersSection />
+      <AssociatedPartnersSection />
       <NewFooter />
 
     </div>
