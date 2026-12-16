@@ -51,6 +51,15 @@ const contactSchema = new mongoose.Schema({
 
 const Contact = mongoose.model("Contact", contactSchema);
 
+/* ─── Coupon schema ─────────────────────────────────────────── */
+const couponSchema = new mongoose.Schema({
+  code:      { type: String, required: true, unique: true, trim: true, uppercase: true },
+  amountOff: { type: Number, required: true, min: 0 },
+  active:    { type: Boolean, default: true },
+}, { collection: "coupons" });
+
+const Coupon = mongoose.model("Coupon", couponSchema);
+
 
 app.post("/api/create-payment-intent", async (req, res) => {
   console.log("[create-payment-intent] request received:", JSON.stringify(req.body));
@@ -106,6 +115,33 @@ app.post("/api/save-transaction", async (req, res) => {
 });
 
 
+
+/* ─── POST /api/validate-coupon ─────────────────────────────── */
+app.post("/api/validate-coupon", async (req, res) => {
+  const { code } = req.body;
+
+  if (!code || typeof code !== "string" || !code.trim()) {
+    return res.status(400).json({ valid: false, error: "Please enter a coupon code." });
+  }
+
+  try {
+    const normalizedCode = code.trim().toUpperCase();
+    const coupon = await Coupon.findOne({ code: normalizedCode, active: true });
+
+    if (!coupon) {
+      return res.status(404).json({ valid: false, error: "Invalid or inactive coupon code." });
+    }
+
+    res.json({
+      valid: true,
+      code: coupon.code,
+      amountOff: coupon.amountOff,
+    });
+  } catch (error) {
+    console.error("Error validating coupon:", error);
+    res.status(500).json({ valid: false, error: "Unable to validate coupon right now." });
+  }
+});
 
 /* ─── POST /api/contact ─────────────────────────────────────── */
 app.post("/api/contact", async (req, res) => {
