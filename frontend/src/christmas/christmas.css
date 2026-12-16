@@ -1,0 +1,641 @@
+/* ═══════════════════════════════════════════════════════════════
+   WYNx · Luxury Christmas Theme Layer
+   ---------------------------------------------------------------
+   Harmonized with `/hero_christmas.png` (deep evergreen night,
+   warm radiant gold fairy lights, photorealistic pine garland,
+   warm ivory text, and restrained crimson holly accents).
+
+   Imported LAST in App.js so it layers cleanly over every page
+   stylesheet without altering existing page logic or components.
+   Remove the import + <ChristmasLayer /> in App.js to revert.
+═══════════════════════════════════════════════════════════════ */
+:root {
+  --xm-ever: #071E17;
+  --xm-ever-deep: #04150F;
+  --xm-forest: #103A2B;
+  --xm-gold: #D6A43B;
+  --xm-gold-soft: #F3CF7A;
+  --xm-red: #A52A32;
+  --xm-ivory: #F5F0E5;
+  --xm-line: rgba(214, 164, 59, 0.28);
+  --xm-glow: 0 0 0 1px rgba(214, 164, 59, 0.52), 0 16px 46px rgba(214, 164, 59, 0.18);
+  --xm-gold-grad: linear-gradient(135deg, #F6DA8E 0%, #D9A53B 55%, #BD8822 100%);
+  --xm-divider: url("./assets/divider.svg");
+  --xm-sprig-r: url("./assets/sprig-right.svg");
+  --xm-sprig-l: url("./assets/sprig-left.svg");
+}
+
+/* ─────────── Base evergreen surfaces ─────────── */
+html,
+body,
+#root {
+  background-color: var(--xm-ever);
+}
+
+.wy-root,
+.ab-root,
+.spk-page-root,
+.ce-page,
+.wynx-page,
+.ac-root,
+.aw-root,
+.gal-root,
+.cp-wrap,
+.pol-root,
+.rf-root {
+  background-color: var(--xm-ever);
+  background-image: radial-gradient(88% 48% at 50% 0%, rgba(16, 58, 43, 0.58), transparent 72%);
+}
+
+.wy-accent,
+.wy-gold,
+.ab-accent,
+.ab-gold,
+.gal-accent,
+.spk-accent {
+  color: var(--xm-gold);
+}
+
+::selection {
+  background: rgba(214, 164, 59, 0.35);
+  color: #fff;
+}
+
+/* ─────────── Site-wide subtle snowfall canvas ─────────── */
+.xm-snow {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 150;
+}
+
+/* ═════════════ HEADER · photorealistic pine rim + fairy lights ═════════════ */
+.wynx-nav {
+  background: rgba(4, 24, 17, 0.94);
+  border-bottom: 1px solid rgba(214, 164, 59, 0.32);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.wynx-nav--scrolled {
+  background: rgba(4, 22, 16, 0.97);
+  border-bottom-color: rgba(214, 164, 59, 0.4);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.58), 0 1px 0 rgba(214, 164, 59, 0.22);
+}
+
+/* Lush pine garland tucked cleanly along the top edge of the navbar */
+.wynx-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: url("./assets/banner-pine.jpg") center top / 960px auto repeat-x;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 48%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.55) 48%, transparent 100%);
+}
+
+/* Gentle twinkling warm fairy-light shimmer along the top pine rim */
+.wynx-nav::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  background: url("./assets/garland-lights.svg") 0 -4px / 220px auto repeat-x;
+  pointer-events: none;
+  z-index: 0;
+  animation: xmTwinkle 3.8s ease-in-out infinite;
+}
+
+.wynx-nav-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.wynx-nav-link:hover {
+  color: var(--xm-gold-soft);
+}
+
+.wynx-nav-link::after {
+  background: var(--xm-gold-grad);
+}
+
+.wynx-nav-dropdown-inner {
+  background: rgba(5, 25, 18, 0.98);
+  border-color: rgba(214, 164, 59, 0.34);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(214, 164, 59, 0.1);
+}
+
+.wynx-nav-drawer-inner {
+  background: rgba(5, 25, 18, 0.99);
+}
+
+.wynx-nav-register-btn {
+  background: var(--xm-gold-grad);
+  color: var(--xm-ever-deep);
+  border-radius: 999px;
+  box-shadow: 0 4px 18px rgba(214, 164, 59, 0.32);
+}
+
+.wynx-nav-register-btn:hover {
+  box-shadow: 0 6px 28px rgba(214, 164, 59, 0.58);
+  filter: brightness(1.06);
+}
+
+@keyframes xmTwinkle {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+}
+
+/* ═════════════ FOOTER · footer_christmas.png + top pine garland ═════════════ */
+.wynx-footer-root {
+  position: relative;
+  padding-top: 56px;
+  background-color: #04160f;
+  background-image:
+    linear-gradient(180deg, rgba(4, 22, 15, 0.72) 0%, rgba(4, 22, 15, 0.38) 42%, rgba(4, 22, 15, 0.12) 78%, transparent 100%),
+    var(--xm-footer-bg, none);
+  background-position: center top, center bottom;
+  background-size: 100% 100%, cover;
+  background-repeat: no-repeat;
+  border-top: 1px solid rgba(214, 164, 59, 0.32);
+  overflow: hidden;
+}
+
+.wynx-footer-main {
+  background: transparent;
+  padding-top: 38px;
+  padding-bottom: 112px;
+}
+
+.wynx-footer-grid {
+  padding-bottom: 24px;
+  border-bottom-color: rgba(214, 164, 59, 0.18);
+}
+
+.wynx-footer-brand-desc,
+.wynx-footer-address-text,
+.wynx-footer-links-anchor,
+.wynx-footer-involve-text {
+  color: rgba(245, 240, 229, 0.8);
+}
+
+.wynx-footer-involve-card {
+  background: rgba(5, 26, 18, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.wynx-footer-bottom {
+  margin-top: 12px;
+  padding: 12px 22px;
+  border-radius: 12px;
+  background: rgba(4, 22, 15, 0.72);
+  border: 1px solid rgba(214, 164, 59, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.wynx-footer-copyright,
+.wynx-footer-bottom-link {
+  color: rgba(245, 240, 229, 0.84);
+}
+
+.wynx-footer-bottom-sep {
+  color: rgba(214, 164, 59, 0.45);
+}
+
+.wynx-footer-root::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: url("./assets/banner-pine.jpg") center top / 1100px auto repeat-x;
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 45%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 45%, transparent 100%);
+}
+
+.wynx-footer-root::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: url("./assets/garland-lights.svg") 0 -2px / 220px auto repeat-x;
+  pointer-events: none;
+  z-index: 2;
+  animation: xmTwinkle 4.2s ease-in-out -1.4s infinite;
+}
+
+.wynx-footer-newsletter {
+  position: relative;
+  z-index: 3;
+  border-color: rgba(214, 164, 59, 0.38);
+  background: linear-gradient(135deg, rgba(14, 46, 34, 0.94), rgba(7, 30, 23, 0.96));
+  box-shadow: 0 0 0 1px rgba(214, 164, 59, 0.1), 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.wynx-footer-newsletter-btn {
+  background: var(--xm-gold-grad);
+  color: var(--xm-ever-deep);
+}
+
+.wynx-footer-social-link:hover,
+.wynx-footer-links-anchor:hover {
+  color: var(--xm-gold-soft);
+}
+
+/* ═════════════ BUTTONS · warm golden illumination ═════════════ */
+.wy-cta-primary,
+.wy-action-btn--filled,
+.wy-know-more-btn,
+.wy-view-details-btn {
+  background-image: var(--xm-gold-grad);
+  background-color: var(--xm-gold);
+  color: var(--xm-ever-deep);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.wy-cta-primary:hover,
+.wy-action-btn--filled:hover,
+.wy-know-more-btn:hover,
+.wy-view-details-btn:hover {
+  box-shadow: 0 8px 30px rgba(214, 164, 59, 0.5);
+  filter: brightness(1.06);
+}
+
+.wy-cta-secondary:hover,
+.wy-action-btn--outline:hover {
+  border-color: var(--xm-gold);
+  color: var(--xm-gold-soft);
+  box-shadow: 0 0 22px rgba(214, 164, 59, 0.22);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--xm-gold);
+  outline-offset: 2px;
+}
+
+/* ═════════════ CARDS & PHOTOGRAPHY FRAMES ═════════════ */
+.wy-card,
+.wy-svc-card,
+.wy-spot-card,
+.wy-partner-card,
+.spk-card,
+.spk-detail-card,
+.ce-why-card,
+.ab-stat-card,
+.ab-pillar-card,
+.ab-community-card,
+.wynx-ed-price-card,
+.wynx-ed-topic-card,
+.wynx-ed-cta-card,
+.wynx-footer-involve-card {
+  border-color: rgba(214, 164, 59, 0.22);
+  transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.3s ease;
+}
+
+.wy-card:hover,
+.wy-svc-card:hover,
+.wy-spot-card:hover,
+.wy-partner-card:hover,
+.spk-card:hover,
+.ce-why-card:hover,
+.ab-stat-card:hover,
+.ab-pillar-card:hover,
+.ab-community-card:hover,
+.wynx-ed-price-card:hover,
+.wynx-ed-topic-card:hover {
+  border-color: rgba(214, 164, 59, 0.62);
+  box-shadow: var(--xm-glow);
+}
+
+/* Subtle gold inner matting around photos — never alters faces or images */
+.wy-card-img-wrap,
+.spk-card-img-wrap,
+.wy-marquee-img-wrap,
+.wy-gal-item,
+.wy-banner-img-wrap {
+  outline: 1px solid rgba(214, 164, 59, 0.42);
+  outline-offset: -8px;
+}
+
+.wy-banner-img-wrap {
+  border: 1px solid rgba(214, 164, 59, 0.48);
+  box-shadow: 0 0 0 6px rgba(214, 164, 59, 0.07), 0 30px 80px rgba(0, 0, 0, 0.58);
+}
+
+/* Section typography in warm ivory & luxury gold */
+.wy-section-eyebrow {
+  color: var(--xm-gold);
+  letter-spacing: 3px;
+}
+
+.wy-section-title,
+.wy-services-title,
+.wy-spk-title,
+.wy-spk-arc-title,
+.wy-banner-title,
+.wy-partners-title {
+  color: var(--xm-ivory);
+}
+
+/* Restrained festive crimson accent on featured badge */
+.wy-spk-featured-badge {
+  background: linear-gradient(135deg, #b82d36, #8f1f26);
+  color: var(--xm-ivory);
+  border: 1px solid rgba(243, 207, 122, 0.55);
+  box-shadow: 0 4px 18px rgba(165, 42, 50, 0.45);
+}
+
+/* ═════════════ HOMEPAGE SECTIONS · visual variety in evergreen & gold ═════════════ */
+.wy-services,
+.wy-talks-section,
+.wy-speaker-steps,
+.wy-spotlights,
+.wy-banner-section,
+.wy-gallery-section,
+.wy-speakers-section,
+.wy-partners-section {
+  position: relative;
+  border-top: 1px solid rgba(214, 164, 59, 0.16);
+}
+
+.wy-talks-section {
+  padding-top: 56px;
+}
+
+/* 1 · About — deep evergreen with warm gold aura & right pine sprig */
+.wy-services {
+  background:
+    var(--xm-divider) top center / 260px 18px no-repeat,
+    var(--xm-sprig-r) top right / min(280px, 22vw) auto no-repeat,
+    radial-gradient(60% 70% at 15% 30%, rgba(214, 164, 59, 0.09), transparent 70%),
+    linear-gradient(180deg, #071E17 0%, #0b2b20 100%);
+}
+
+/* 2 · Featured talks — velvet evergreen over corner ornaments */
+.wy-talks-section {
+  background:
+    var(--xm-divider) top center / 260px 18px no-repeat,
+    linear-gradient(rgba(7, 30, 23, 0.9), rgba(7, 30, 23, 0.88)),
+    url("./assets/ornaments.jpg") center / cover no-repeat;
+}
+
+/* 3 · Become a speaker — rich forest with golden top spotlight */
+.wy-speaker-steps {
+  background:
+    var(--xm-divider) top center / 260px 18px no-repeat,
+    radial-gradient(65% 55% at 50% 0%, rgba(214, 164, 59, 0.14), transparent 70%),
+    linear-gradient(180deg, #103A2B 0%, #092319 100%);
+}
+
+/* 4 · Speaker spotlights — night evergreen with left pine sprig */
+.wy-spotlights {
+  background:
+    var(--xm-divider) top center / 260px 18px no-repeat,
+    var(--xm-sprig-l) top left / min(260px, 20vw) auto no-repeat,
+    linear-gradient(180deg, #051811 0%, #071E17 100%);
+}
+
+/* 5 · Impact banner — forest green with warm golden uplift */
+.wy-banner-section {
+  background:
+    var(--xm-divider) top center / 260px 18px no-repeat,
+    radial-gradient(70% 60% at 50% 100%, rgba(214, 164, 59, 0.12), transparent 70%),
+    linear-gradient(180deg, #0d3225 0%, #082018 100%);
+}
+
+/* 6 · Gallery — evergreen with right pine sprig */
+.wy-gallery-section {
+  background:
+    var(--xm-divider) top center / 260px 18px no-repeat,
+    var(--xm-sprig-r) top right / min(250px, 20vw) auto no-repeat,
+    linear-gradient(180deg, #071E17 0%, #09261b 100%);
+}
+
+/* 7 · Speakers marquee — deep evergreen with warm center glow */
+.wy-speakers-section {
+  background:
+    var(--xm-divider) top center / 260px 18px no-repeat,
+    radial-gradient(55% 60% at 50% 45%, rgba(214, 164, 59, 0.1), transparent 70%),
+    linear-gradient(180deg, #082219 0%, #051811 100%);
+}
+
+.wy-arc-fade--left {
+  background: linear-gradient(to right, #071E17 0%, transparent 100%);
+}
+
+.wy-arc-fade--right {
+  background: linear-gradient(to left, #071E17 0%, transparent 100%);
+}
+
+/* 8 · Associated partners — forest green framed by pine sprigs */
+.wy-partners-section {
+  background:
+    var(--xm-divider) top center / 260px 18px no-repeat,
+    var(--xm-sprig-l) top left / min(230px, 19vw) auto no-repeat,
+    var(--xm-sprig-r) top right / min(230px, 19vw) auto no-repeat,
+    linear-gradient(180deg, #0e3426 0%, #071E17 100%);
+}
+
+/* ═════════════ INNER PAGES · photorealistic pine & fairy-light banners ═════════════ */
+.ab-hero-banner,
+.spk-hero,
+.ac-hero,
+.aw-hero,
+.gal-hero,
+.cp-hero,
+.pol-hero,
+.rf-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.ab-hero-banner::before,
+.spk-hero::before,
+.ac-hero::before,
+.aw-hero::before,
+.gal-hero::before,
+.cp-hero::before,
+.pol-hero::before,
+.rf-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(240px, 34vw);
+  z-index: -1;
+  background: url("./assets/banner-pine.jpg") center top / cover no-repeat;
+  opacity: 0.58;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 100%);
+}
+
+/* Remove the old solid-color vertical fade divider on the Gallery hero right column */
+.gal-hero {
+  background: linear-gradient(180deg, #071E17 0%, #051610 100%);
+}
+
+.gal-hero-right::before {
+  display: none;
+}
+
+/* Conclaves list hero */
+.ce-hero::before {
+  inset: auto;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(250px, 36vw);
+  background: url("./assets/banner-pine.jpg") center top / cover no-repeat;
+  opacity: 0.58;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 42%, transparent 100%);
+}
+
+/* Conclave detail hero */
+.wynx-ed-hero::after {
+  inset: 0 0 auto 0;
+  height: 200px;
+  z-index: 1;
+  background: url("./assets/banner-pine.jpg") center top / cover no-repeat;
+  opacity: 0.58;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, transparent 100%);
+}
+
+.wynx-ed-hero::before {
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(214, 164, 59, 0.22) 0%, transparent 60%),
+    linear-gradient(135deg, #071E17 0%, #103A2B 45%, #0b2c20 100%);
+}
+
+.wynx-ed-cta-card__btn:not(.wynx-ed-cta-card__btn--outline),
+.wynx-ed-price-card__btn {
+  box-shadow: 0 6px 24px rgba(214, 164, 59, 0.26);
+}
+
+/* Awards & Award Winners golden trophy lighting */
+.ac-card:hover,
+.aw-card:hover,
+.aw-winner-card:hover {
+  box-shadow: 0 0 0 1px rgba(214, 164, 59, 0.58), 0 18px 56px rgba(214, 164, 59, 0.24);
+}
+
+.ab-mission-section,
+.ab-who-section,
+.spk-directory-section,
+.ce-events-section {
+  border-top: 1px solid rgba(214, 164, 59, 0.16);
+}
+
+/* ═════════════ FORMS · readable inputs with gold focus rings ═════════════ */
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--xm-gold) !important;
+  box-shadow: 0 0 0 3px rgba(214, 164, 59, 0.18) !important;
+}
+
+/* ═════════════ Mobile adjustments ═════════════ */
+@media (max-width: 768px) {
+  :root {
+    --xm-sprig-r: none;
+    --xm-sprig-l: none;
+  }
+
+  .wynx-nav::before {
+    height: 26px;
+    background-size: 620px auto;
+    opacity: 0.6;
+  }
+
+  .wynx-nav::after {
+    height: 20px;
+    background-size: 160px auto;
+  }
+
+  .wynx-footer-root {
+    padding-top: 42px;
+    background-position: center top, center bottom;
+  }
+
+  .wynx-footer-main {
+    padding-bottom: 84px;
+  }
+
+  .wynx-footer-bottom {
+    padding: 12px 16px;
+  }
+
+  .wynx-footer-root::before {
+    height: 84px;
+    background-size: 680px auto;
+  }
+
+  .wynx-footer-root::after {
+    height: 26px;
+    background-size: 160px auto;
+  }
+
+  .wy-card-img-wrap,
+  .spk-card-img-wrap,
+  .wy-marquee-img-wrap,
+  .wy-gal-item,
+  .wy-banner-img-wrap {
+    outline-offset: -5px;
+  }
+
+  .ab-hero-banner::before,
+  .spk-hero::before,
+  .ac-hero::before,
+  .aw-hero::before,
+  .gal-hero::before,
+  .cp-hero::before,
+  .pol-hero::before,
+  .rf-hero::before,
+  .ce-hero::before {
+    height: 145px;
+    opacity: 0.5;
+    top: 0;
+  }
+}
+
+/* ═════════════ Reduced motion ═════════════ */
+@media (prefers-reduced-motion: reduce) {
+
+  .wynx-nav::after,
+  .wynx-footer-root::after {
+    animation: none;
+    opacity: 0.75;
+  }
+
+  .xm-snow {
+    display: none;
+  }
+}

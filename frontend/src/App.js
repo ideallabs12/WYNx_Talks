@@ -30,6 +30,11 @@ import RefundPolicy from "./Pages/Policyconditions/refund";
 import PrivacyPolicy from "./Pages/Policyconditions/privacy";
 import TermsConditions from "./Pages/Policyconditions/termsconditions";
 
+// 🎄 Christmas theme — keep this import LAST so it layers over the page styles.
+// To switch the seasonal look off: remove this import and <ChristmasLayer /> below.
+import ChristmasLayer from "./christmas/ChristmasLayer";
+import "./christmas/christmas.css";
+
 
 if ("scrollRestoration" in window.history) {
   window.history.scrollRestoration = "manual";
@@ -39,6 +44,7 @@ function App() {
   return (
     <Router>
       <ScrollToTop />
+      <ChristmasLayer />
         <Routes>
           {/* <Route path="/navbar" element={<Navbar />} />
           <Route path="/footer" element={<Footer />} /> */

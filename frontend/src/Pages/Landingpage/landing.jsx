@@ -31,6 +31,10 @@ import brochure3 from "../../components/Events/WYNx Dubai Brochure.pdf";
 import brochure4 from "../../components/Events/WYNx Paris Brocher.pdf";
 import { SPEAKERS } from "../Speakers/speakers";
 
+// 🎄 Seasonal hero (self-contained). Set to false to bring back the original hero below.
+import ChristmasHero from "../../christmas/hero/ChristmasHero";
+const USE_CHRISTMAS_HERO = true;
+
 /* ─── Data ──────────────────────────────────────────────────────── */
 
 const TALKS = [
@@ -498,6 +502,8 @@ export default function WYNxLanding() {
       <Navbar />
 
       <div className="wy-nav-spacer" style={{ height: 68 }} />
+      {USE_CHRISTMAS_HERO && <ChristmasHero trophySrc={heroimg} emblemSrc={midLogo} />}
+      {!USE_CHRISTMAS_HERO && (
       <section className="wy-hero">
         <div className="wy-hero-sweep" />
         <div className="wy-hero-blob wy-hero-blob--1" />
@@ -587,6 +593,7 @@ export default function WYNxLanding() {
           </div>
         </div>
       </section>
+      )}
 
         {/* ════ SERVICES ════ */}
         <section className="wy-services">

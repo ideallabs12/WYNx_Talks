@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/static/css/main.797136ff.css",
-    "main.js": "/static/js/main.936a88a3.js",
+    "main.css": "/static/css/main.dd529df7.css",
+    "main.js": "/static/js/main.bd8130ba.js",
     "static/js/488.7213179a.chunk.js": "/static/js/488.7213179a.chunk.js",
     "static/media/WYNx Dubai Brochure.pdf": "/static/media/WYNx Dubai Brochure.4568fb8f1e59ac2f6964.pdf",
     "static/media/WYNx Paris Brocher.pdf": "/static/media/WYNx Paris Brocher.b7385233563674be275c.pdf",
@@ -85,10 +85,12 @@
     "static/media/wynxbgn.jpg": "/static/media/wynxbgn.152e735cef7122635593.jpg",
     "static/media/regspeaker2.jpg": "/static/media/regspeaker2.1a17c73510bc626b66aa.jpg",
     "static/media/Eniko Frenyo Simoes.jpg": "/static/media/Eniko Frenyo Simoes.770fbe29393756156b50.jpg",
+    "static/media/banner-pine.jpg": "/static/media/banner-pine.e3181de878889b4be9ed.jpg",
     "static/media/sepgallery10.jpg": "/static/media/sepgallery10.3a780070cd6697a33db8.jpg",
     "static/media/Joanna Sroka.jpg": "/static/media/Joanna Sroka.3618e4870f22f5cf9e09.jpg",
     "static/media/FeliciaAGokool.jpeg": "/static/media/FeliciaAGokool.24496e477f09a78e42df.jpeg",
     "static/media/wyncbg.jpg": "/static/media/wyncbg.4911acd7beb55023a042.jpg",
+    "static/media/ornaments.jpg": "/static/media/ornaments.06a45d8ed3be845b3536.jpg",
     "static/media/galleryn6.jpg": "/static/media/galleryn6.4709e3c75d1987968245.jpg",
     "static/media/galleryn5.jpg": "/static/media/galleryn5.1dda159ab7debb608856.jpg",
     "static/media/galleryn0.jpg": "/static/media/galleryn0.8d88c3981fc0fc80c07c.jpg",
@@ -148,13 +150,17 @@
     "static/media/Karima GUERFALI LAZZEM.jpg": "/static/media/Karima GUERFALI LAZZEM.516018828b6dd4819bc7.jpg",
     "static/media/Paul Peters.jpeg": "/static/media/Paul Peters.bf7417c24db0f6e7bb8c.jpeg",
     "static/media/Christine Forment.jpg": "/static/media/Christine Forment.d3206c6a71524e872eec.jpg",
+    "static/media/sprig-left.svg": "/static/media/sprig-left.bde7b3dffdf3e3bc8f08.svg",
+    "static/media/sprig-right.svg": "/static/media/sprig-right.4bc70bf59bbcc014b267.svg",
     "index.html": "/index.html",
-    "main.797136ff.css.map": "/static/css/main.797136ff.css.map",
-    "main.936a88a3.js.map": "/static/js/main.936a88a3.js.map",
+    "static/media/garland-lights.svg": "/static/media/garland-lights.6eceb290a675751ea426.svg",
+    "static/media/divider.svg": "/static/media/divider.646da502849d386c21d6.svg",
+    "main.dd529df7.css.map": "/static/css/main.dd529df7.css.map",
+    "main.bd8130ba.js.map": "/static/js/main.bd8130ba.js.map",
     "488.7213179a.chunk.js.map": "/static/js/488.7213179a.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.797136ff.css",
-    "static/js/main.936a88a3.js"
+    "static/css/main.dd529df7.css",
+    "static/js/main.bd8130ba.js"
   ]
 }

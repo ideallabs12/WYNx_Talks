@@ -1,0 +1,549 @@
+/* ═══════════════════════════════════════════════════════════
+   ChristmasHero.css — isolated styles for <ChristmasHero />
+   Uses `/hero_christmas.png` as the cinematic backdrop and
+   layers lightweight animations + typography cleanly over it.
+   Every selector is prefixed `ch-`.
+═══════════════════════════════════════════════════════════ */
+.ch-hero {
+  --ch-ever: #031911;
+  --ch-gold: #D6A43B;
+  --ch-gold-soft: #F3CF7A;
+  --ch-ivory: #F5F0E5;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(560px, calc(100vh - 68px), 740px);
+  display: flex;
+  align-items: center;
+  background: radial-gradient(85% 95% at 32% 45%, #07281c 0%, #031911 58%, #02110c 100%);
+  font-family: 'Inter', sans-serif;
+  color: #fff;
+}
+
+/* ── Backdrop photo (21:9 ultrawide IMG_0997.PNG) — edge-to-edge, full scene visible ── */
+.ch-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  background-image: var(--ch-hero-bg);
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* Light scrim: keeps copy ultra-legible while preserving ornaments, snow, trophy & tree */
+.ch-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 22, 15, 0.34) 0%,
+      rgba(3, 22, 15, 0.22) 38%,
+      transparent 60%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 24, 17, 0.22) 0%,
+      transparent 16%,
+      transparent 88%,
+      rgba(7, 30, 23, 0.55) 100%
+    );
+}
+
+/* Warm golden breathing glow behind the trophy & tree */
+.ch-warm-aura {
+  position: absolute;
+  z-index: -2;
+  right: 8%;
+  top: 46%;
+  width: min(44vw, 560px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 212, 122, 0.2) 0%,
+    rgba(214, 164, 59, 0.08) 45%,
+    transparent 72%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: chBreathe 6s ease-in-out infinite;
+}
+
+/* ── Live atmospheric animations ── */
+.ch-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ch-flake {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 30%, rgba(255, 255, 255, 0) 100%);
+  opacity: var(--o);
+  animation: chFall var(--d) linear var(--t) infinite;
+}
+
+.ch-spark {
+  position: absolute;
+  bottom: 6%;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #ffe8a6;
+  box-shadow: 0 0 calc(var(--s) * 3.2) rgba(214, 164, 59, 0.95);
+  opacity: 0;
+  animation: chRise var(--d) linear var(--t) infinite;
+}
+
+/* 4-point starlight glints over the star & tree lights */
+.ch-glint {
+  position: absolute;
+  width: var(--gs);
+  height: var(--gs);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: chGlint var(--gd) ease-in-out var(--gt) infinite;
+}
+.ch-glint::before,
+.ch-glint::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff8dc 0%, #f5cc6b 45%, transparent 75%);
+}
+.ch-glint::before { width: 100%; height: 14%; }
+.ch-glint::after  { width: 14%; height: 100%; }
+
+/* ── Foreground layout ── */
+.ch-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 40px 32px 52px;
+  display: flex;
+  align-items: center;
+}
+
+.ch-copy {
+  flex: 0 0 48%;
+  max-width: 560px;
+  position: relative;
+  z-index: 3;
+}
+
+/* Eyebrow pill */
+.ch-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 164, 59, 0.52);
+  background: rgba(5, 25, 18, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--ch-gold-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  margin-bottom: 18px;
+}
+.ch-eyebrow-star {
+  color: var(--ch-gold);
+  font-size: 11px;
+}
+
+/* Main heading */
+.ch-title {
+  position: relative;
+  font-family: 'Playfair Display', serif;
+  font-weight: 800;
+  font-size: clamp(38px, 4.6vw, 66px);
+  line-height: 1.08;
+  letter-spacing: -0.5px;
+  margin-bottom: 14px;
+  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.55);
+}
+.ch-title-line { display: inline; }
+.ch-white { color: #ffffff; }
+.ch-gold {
+  color: #E0A93B;
+  background: linear-gradient(180deg, #FCE39E 0%, #DFAA3E 52%, #B98320 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Santa hat perched snugly on the "W" */
+.ch-hat {
+  position: absolute;
+  left: -0.24em;
+  top: -0.34em;
+  width: 0.76em;
+  height: auto;
+  transform: rotate(-16deg);
+  transform-origin: 22% 88%;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.5));
+  animation: chHat 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Holly & gold rule */
+.ch-rule {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 440px;
+  margin-bottom: 20px;
+}
+.ch-rule span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 164, 59, 0.85));
+}
+.ch-rule span:last-child {
+  background: linear-gradient(270deg, transparent, rgba(214, 164, 59, 0.85));
+}
+.ch-holly {
+  width: 78px;
+  height: auto;
+  flex: none;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+}
+
+.ch-sub {
+  font-size: 15.5px;
+  line-height: 1.68;
+  color: rgba(245, 240, 229, 0.86);
+  max-width: 470px;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+/* CTA Buttons */
+.ch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+.ch-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.ch-btn--gold {
+  padding: 14px 28px;
+  font-weight: 700;
+  color: #071E17;
+  border: none;
+  background: linear-gradient(135deg, #F6DA8E 0%, #D9A53B 55%, #BD8822 100%);
+  box-shadow: 0 8px 26px rgba(214, 164, 59, 0.36);
+}
+.ch-btn--gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.65s ease;
+}
+.ch-btn--gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 34px rgba(214, 164, 59, 0.6);
+}
+.ch-btn--gold:hover::after { transform: translateX(120%); }
+
+.ch-btn--ghost {
+  padding: 13px 24px;
+  font-weight: 500;
+  color: var(--ch-ivory);
+  background: rgba(4, 24, 17, 0.58);
+  border: 1px solid rgba(245, 240, 229, 0.38);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.ch-btn--ghost:hover {
+  border-color: var(--ch-gold-soft);
+  color: var(--ch-gold-soft);
+  box-shadow: 0 0 24px rgba(214, 164, 59, 0.24);
+  transform: translateY(-2px);
+}
+
+/* Stats strip */
+.ch-stats {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 22px;
+  border-radius: 12px;
+  background: rgba(4, 22, 16, 0.62);
+  border: 1px solid rgba(214, 164, 59, 0.24);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.ch-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 20px;
+  margin-right: 20px;
+  border-right: 1px solid rgba(245, 240, 229, 0.14);
+}
+.ch-stat:last-child {
+  border-right: none;
+  margin-right: 0;
+  padding-right: 0;
+}
+.ch-stat-val {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ch-ivory);
+}
+.ch-stat-lbl {
+  font-size: 10.5px;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: rgba(245, 240, 229, 0.62);
+  font-weight: 500;
+}
+
+/* ── 7 Years Emblem positioned in the calm dark emerald space between title & trophy ── */
+.ch-emblem-wrap {
+  position: absolute;
+  left: 48%;
+  top: 23%;
+  width: clamp(148px, 13.5vw, 196px);
+  aspect-ratio: 1;
+  z-index: 3;
+  pointer-events: none;
+}
+.ch-emblem-aura {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(214, 164, 59, 0.26) 0%, transparent 70%);
+  animation: chBreathe 5.5s ease-in-out infinite;
+}
+.ch-emblem {
+  position: absolute;
+  inset: 12% 0 0;
+  width: 100%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 22px rgba(214, 164, 59, 0.5)) drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55));
+  animation: chFloat 5.6s ease-in-out infinite;
+}
+.ch-garnish {
+  position: absolute;
+  inset: -4% 0 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+}
+
+.ch-mobile-visual { display: none; }
+
+/* ── Entrance & ambient keyframes ── */
+.ch-rise { animation: chIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.ch-rise-0 { animation-delay: 0.05s; }
+.ch-rise-1 { animation-delay: 0.14s; }
+.ch-rise-2 { animation-delay: 0.26s; }
+.ch-rise-3 { animation-delay: 0.38s; }
+.ch-rise-4 { animation-delay: 0.5s; }
+
+@keyframes chIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes chZoom {
+  from { transform: scale(1.0); }
+  to   { transform: scale(1.045); }
+}
+@keyframes chFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes chBreathe {
+  0%, 100% { opacity: 0.65; }
+  50%      { opacity: 1; }
+}
+@keyframes chHat {
+  0%, 100% { transform: rotate(-16deg); }
+  50%      { transform: rotate(-12deg) translateY(-2px); }
+}
+@keyframes chGlint {
+  0%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(0.4) rotate(0deg); }
+  50%      { opacity: 0.95; transform: translate(-50%, -50%) scale(1.1) rotate(22deg); }
+}
+@keyframes chFall {
+  0%   { transform: translate3d(0, 0, 0); }
+  50%  { transform: translate3d(var(--w), 48vh, 0); }
+  100% { transform: translate3d(calc(var(--w) * -0.5), 102vh, 0); }
+}
+@keyframes chRise {
+  0%   { transform: translateY(0); opacity: 0; }
+  18%  { opacity: 0.9; }
+  82%  { opacity: 0.45; }
+  100% { transform: translateY(-76vh); opacity: 0; }
+}
+
+/* ═══ Tablet (769px – 1150px) ═══ */
+@media (max-width: 1150px) {
+  .ch-inner { padding: 68px 28px 84px; }
+  .ch-copy { flex: 0 0 54%; max-width: 520px; }
+  .ch-emblem-wrap { left: 50%; top: 14%; width: 142px; }
+  .ch-bg { background-position: 82% center; }
+  .ch-stat { padding-right: 16px; margin-right: 16px; }
+}
+
+/* ═══ Mobile (<= 768px): clean copy on top, full trophy + tree stage below ═══ */
+@media (max-width: 768px) {
+  .ch-hero {
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ch-bg {
+    inset: 0;
+    width: 100%;
+    aspect-ratio: auto;
+    background-position: 20% top;
+    background-size: cover;
+    -webkit-mask-image: none;
+    mask-image: none;
+    opacity: 0.38;
+  }
+  .ch-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(4, 24, 17, 0.84) 0%,
+      rgba(4, 24, 17, 0.92) 60%,
+      rgba(4, 24, 17, 0.98) 100%
+    );
+  }
+  .ch-warm-aura,
+  .ch-glint { display: none; }
+
+  .ch-inner {
+    flex-direction: column;
+    padding: 52px 20px 24px;
+    text-align: center;
+  }
+  .ch-copy {
+    flex: none;
+    max-width: 100%;
+    width: 100%;
+  }
+  .ch-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    margin-bottom: 22px;
+  }
+  .ch-title {
+    font-size: clamp(34px, 10.2vw, 48px);
+    margin-bottom: 14px;
+  }
+  .ch-hat {
+    left: -0.18em;
+    top: -0.54em;
+    width: 0.84em;
+  }
+  .ch-rule { margin: 0 auto 18px; max-width: 300px; }
+  .ch-sub { font-size: 14.5px; margin: 0 auto 24px; }
+  .ch-actions {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 24px;
+  }
+  .ch-btn { justify-content: center; }
+  .ch-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    row-gap: 14px;
+    padding: 14px 16px;
+  }
+  .ch-stat {
+    align-items: center;
+    padding-right: 14px;
+    margin-right: 14px;
+  }
+  .ch-stat-val { font-size: 19px; }
+
+  .ch-emblem-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 132px;
+    margin: 22px auto 0;
+  }
+
+  /* Dedicated bottom visual panel displaying the trophy, tree, gifts & snow cleanly */
+  .ch-mobile-visual {
+    display: block;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: min(68vw, 310px);
+    background-image: var(--ch-hero-bg);
+    background-position: 86% bottom;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  .ch-mobile-visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(4, 24, 17, 0.98) 0%,
+      rgba(4, 24, 17, 0.25) 28%,
+      transparent 55%,
+      rgba(7, 30, 23, 0.85) 100%
+    );
+  }
+
+  .ch-flake:nth-child(n + 12),
+  .ch-spark:nth-child(n + 9) { display: none; }
+}
+
+@media (max-width: 380px) {
+  .ch-stat { padding-right: 10px; margin-right: 10px; }
+  .ch-stat-lbl { font-size: 9.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-hero *,
+  .ch-hero *::before,
+  .ch-hero *::after { animation: none !important; }
+  .ch-flake, .ch-spark, .ch-glint { display: none; }
+}
