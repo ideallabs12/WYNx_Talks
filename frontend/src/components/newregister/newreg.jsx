@@ -4,6 +4,11 @@ import heroimg from "./Heroimage.png";
 import Navbar from '../../Pages/NewNavbar/Navbar';
 import NewFooter from '../../Pages/Footer/footer';
 
+const API_BASE =
+  process.env.NODE_ENV === 'production'
+    ? 'https://www.wynxtalks.com'
+    : 'http://localhost:5001';
+
 /* ════════════════════   DATA   ═══════════════════════ */
 
 const COUNTRIES = [
@@ -205,13 +210,6 @@ const VIRTUAL_PACKAGES = [
 const ACCOMPANYING_PERSON_PRICE = 399;
 const EXTRA_NIGHT_PRICE = 199;
 
-/* ── Coupon codes — flat-amount discounts ── */
-const COUPON_CODES = {
-  WYNXSAVE100: 100,
-  WYNXSAVE200: 200,
-  WYNXSAVE898: 898,
-};
-
 /* ═════════════════   THEME — matches the WYNx landing page   ═══════════════════════════ */
 
 const DARKBG   = '#0a1a14';   // deep forest green (hero bg + form card theme)
@@ -385,7 +383,9 @@ const RegisterPage = () => {
   /* ── Coupon state ── */
   const [couponInput, setCouponInput] = useState(resumePackage?.couponCode || '');
   const [appliedCoupon, setAppliedCoupon] = useState(resumePackage?.couponCode || null);
+  const [appliedDiscount, setAppliedDiscount] = useState(resumePackage?.discount || 0);
   const [couponMessage, setCouponMessage] = useState('');
+  const [couponLoading, setCouponLoading] = useState(false);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -424,7 +424,7 @@ const RegisterPage = () => {
   const selectedPackage = packages.find((p) => p.id === packageId) || null;
 
   /* ── Coupon discount derived from applied code ── */
-  const discount = appliedCoupon ? COUPON_CODES[appliedCoupon] : 0;
+  const discount = appliedCoupon ? appliedDiscount : 0;
 
   const total = useMemo(() => {
     let t = selectedPackage ? selectedPackage.price : 0;
@@ -443,29 +443,52 @@ const RegisterPage = () => {
     setExtraNights(0);
     setCouponInput('');
     setAppliedCoupon(null);
+    setAppliedDiscount(0);
     setCouponMessage('');
   };
 
   /* ── Coupon handlers ── */
-  const handleApplyCoupon = () => {
+  const handleApplyCoupon = async () => {
     const code = couponInput.trim().toUpperCase();
     if (!code) {
       setAppliedCoupon(null);
+      setAppliedDiscount(0);
       setCouponMessage('Please enter a coupon code.');
       return;
     }
-    if (COUPON_CODES[code]) {
-      setAppliedCoupon(code);
-      setCouponInput(code);
-      setCouponMessage(`Coupon applied! $${COUPON_CODES[code]} off.`);
-    } else {
+
+    setCouponLoading(true);
+    setCouponMessage('');
+    try {
+      const res = await fetch(`${API_BASE}/api/validate-coupon`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code }),
+      });
+      const data = await res.json();
+
+      if (res.ok && data.valid) {
+        setAppliedCoupon(data.code);
+        setAppliedDiscount(data.amountOff);
+        setCouponInput(data.code);
+        setCouponMessage(`Coupon applied! $${data.amountOff} off.`);
+      } else {
+        setAppliedCoupon(null);
+        setAppliedDiscount(0);
+        setCouponMessage(data.error || 'Invalid coupon code.');
+      }
+    } catch (err) {
       setAppliedCoupon(null);
-      setCouponMessage('Invalid coupon code.');
+      setAppliedDiscount(0);
+      setCouponMessage('Unable to verify coupon right now. Please try again.');
+    } finally {
+      setCouponLoading(false);
     }
   };
 
   const handleRemoveCoupon = () => {
     setAppliedCoupon(null);
+    setAppliedDiscount(0);
     setCouponInput('');
     setCouponMessage('');
   };
@@ -830,15 +853,20 @@ const RegisterPage = () => {
                         onChange={(e) => setCouponInput(e.target.value)}
                         onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleApplyCoupon(); } }}
                         style={styles.couponInput}
-                        disabled={!!appliedCoupon}
+                        disabled={!!appliedCoupon || couponLoading}
                       />
                       {appliedCoupon ? (
                         <button type="button" style={styles.couponRemoveBtn} onClick={handleRemoveCoupon}>
                           Remove
                         </button>
                       ) : (
-                        <button type="button" style={styles.couponApplyBtn} onClick={handleApplyCoupon}>
-                          Apply
+                        <button
+                          type="button"
+                          style={styles.couponApplyBtn}
+                          onClick={handleApplyCoupon}
+                          disabled={couponLoading}
+                        >
+                          {couponLoading ? 'Checking...' : 'Apply'}
                         </button>
                       )}
                     </div>
