@@ -56,6 +56,9 @@ const couponSchema = new mongoose.Schema({
   code:      { type: String, required: true, unique: true, trim: true, uppercase: true },
   amountOff: { type: Number, required: true, min: 0 },
   active:    { type: Boolean, default: true },
+  maxUses:   { type: Number, default: null },
+  usedCount: { type: Number, default: 0 },
+  expiresAt: { type: Date, default: null },
 }, { collection: "coupons" });
 
 const Coupon = mongoose.model("Coupon", couponSchema);
@@ -107,6 +110,29 @@ app.post("/api/save-transaction", async (req, res) => {
   try {
     const transaction = new Transaction({ amount, paymentStatus, transactionId, billingDetails });
     await transaction.save();
+
+    if (paymentStatus === "succeeded" && billingDetails && billingDetails.couponCode) {
+      try {
+        const usedCode = String(billingDetails.couponCode).trim().toUpperCase();
+        const updatedCoupon = await Coupon.findOneAndUpdate(
+          { code: usedCode },
+          { $inc: { usedCount: 1 } },
+          { new: true }
+        );
+        if (
+          updatedCoupon &&
+          updatedCoupon.maxUses !== null &&
+          updatedCoupon.maxUses !== undefined &&
+          updatedCoupon.usedCount >= updatedCoupon.maxUses &&
+          updatedCoupon.active
+        ) {
+          await Coupon.updateOne({ _id: updatedCoupon._id }, { $set: { active: false } });
+        }
+      } catch (couponErr) {
+        console.error("Error updating coupon usage:", couponErr);
+      }
+    }
+
     res.status(200).json({ message: "Transaction saved successfully." });
   } catch (error) {
     console.error("Error saving transaction:", error);
@@ -126,10 +152,22 @@ app.post("/api/validate-coupon", async (req, res) => {
 
   try {
     const normalizedCode = code.trim().toUpperCase();
-    const coupon = await Coupon.findOne({ code: normalizedCode, active: true });
+    const coupon = await Coupon.findOne({ code: normalizedCode });
 
-    if (!coupon) {
+    if (!coupon || !coupon.active) {
       return res.status(404).json({ valid: false, error: "Invalid or inactive coupon code." });
+    }
+
+    if (coupon.expiresAt && new Date() > new Date(coupon.expiresAt)) {
+      return res.status(400).json({ valid: false, error: "This coupon code has expired." });
+    }
+
+    if (
+      coupon.maxUses !== null &&
+      coupon.maxUses !== undefined &&
+      (coupon.usedCount || 0) >= coupon.maxUses
+    ) {
+      return res.status(400).json({ valid: false, error: "This coupon code has already been used." });
     }
 
     res.json({

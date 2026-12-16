@@ -82,6 +82,10 @@ const PaymentForm = ({ submissionData, packageData }) => {
             package:     packageData.packageName,
             mode:        packageData.mode,
             total:       packageData.total,
+            ...(packageData.couponCode && {
+              couponCode: packageData.couponCode,
+              discount:   packageData.discount || 0,
+            }),
             ...extra,
           },
         }),
