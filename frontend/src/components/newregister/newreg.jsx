@@ -3,6 +3,12 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import heroimg from "./Heroimage.png";
 import Navbar from '../../Pages/NewNavbar/Navbar';
 import NewFooter from '../../Pages/Footer/footer';
+import {
+  PHYSICAL_PACKAGES,
+  VIRTUAL_PACKAGES,
+  ACCOMPANYING_PERSON_PRICE,
+  EXTRA_NIGHT_PRICE,
+} from '../../data/packages';
 
 const API_BASE =
   process.env.NODE_ENV === 'production'
@@ -122,121 +128,6 @@ const getUpcomingConferences = () => {
     .map((c) => ({ value: c.label, label: c.label }));
 };
 
-
-const PHYSICAL_PACKAGES = [
-  {
-    id: 'standard-speaker',
-    badge: '',
-    name: 'WYNx Physical Speaker Registration',
-    price: 899,
-    features: [
-      'Physical Speaker Registration',
-      'Abstract Talk Publication in Peercite International Journal of Women Leadership & Mental Health',
-      'On-site networking access',
-      'Certificate of presentation',
-    ],
-  },
-  {
-    id: 'deal-a-1night',
-    badge: 'POPULAR',
-    name: 'WYNx Award-Winning Talk + 1 Night accommodation',
-    price: 999,
-    features: [
-      'WYNx Award-Winning Talk',
-      'Media Coverage Live Interview',
-      '1 Night Hotel accommodation at venue',
-      'Abstract Talk Publication in Peercite International Journal of Women Leadership & Mental Health',
-      'Certificate of keynote presentation',
-    ],
-  },
-  {
-    id: 'deal-b-3nights',
-    badge: 'BEST VALUE',
-    name: 'Physical Keynote Speaker Registration + 2 Nights accommodation',
-    price: 1099,
-    features: [
-      'Physical Keynote Speaker Registration',
-      ' Media Coverage Live Interview',
-      '2 Nights Hotel Accommodation at venue',
-      'Abstract Talk Publication in Peercite International Journal of Women Leadership & Mental Health',
-      'Conference materials and full certification',
-    ],
-  },
-  {
-    id: 'delegate-pass',
-    badge: '',
-    name: 'Tour Trip (Photography Shoot)',
-    price: 499,
-    features: [
-      'WYNx Tour Trip access',
-      'On-site event photographer',
-      'Professional photo shoot',
-      'Digital photo delivery',
-    ],
-  },
-  {
-    id: 'attendee-registration',
-    badge: '',
-    name: 'Attendee Registration',
-    price: 399,
-    features: [
-      'Attendee pass for all physical keynotes and panels',
-      'Full networking access and conference handbook',
-      'Lunch and refreshments included',
-    ],
-  },
-];
-
-const VIRTUAL_PACKAGES = [
-  {
-    id: 'virtual-speaker',
-    badge: '',
-    name: 'Virtual Speaker Registration',
-    price: 399,
-    features: [
-      'WYNx Virtual Online Speaker Registration',
-      'Abstract Talk Publication in Peercite International Journal of Women Leadership & Mental Health',
-      // 'Opportunity to open or close sessions',
-      // 'Full-page feature in the conference booklet',
-      // 'Speaker certification',
-      // 'Eligibility for Best Speaker Award',
-      // 'Access to limited networking sessions',
-      // 'Pre-event technical dry run included',
-    ],
-  },
-  {
-    id: 'virtual-keynote',
-    badge: '',
-    name: 'Keynote Virtual Award Winning Talk Registration',
-    price: 499,
-    features: [
-      'Award-Winning Keynote Virtual Talk',
-      'Magazine Cover Story',
-      'Abstract Talk Publication in Peercite International Journal of Women Leadership & Mental Health',
-      // 'Ambassador or judge appointment',
-      // 'Eligibility for speaker awards',
-      // 'Full-page feature in conference booklet',
-      // 'Logo promotion across all platforms',
-      // 'Exclusive keynote certification',
-      // 'Lead handover networking sessions',
-      // 'Hosted on Airmeet with custom presentation suite',
-    ],
-  },
-  {
-    id: 'virtual-attendee',
-    badge: '',
-    name: 'Virtual Attendee Registration',
-    price: 299,
-    features: [
-      'Virtual attendee pass for all online keynotes and panels',
-      'Interactive Q&A and digital networking access',
-      'Digital conference handbook and participation certificate',
-    ],
-  },
-];
-
-const ACCOMPANYING_PERSON_PRICE = 399;
-const EXTRA_NIGHT_PRICE = 199;
 
 /* ═════════════════   THEME — matches the WYNx landing page   ═══════════════════════════ */
 

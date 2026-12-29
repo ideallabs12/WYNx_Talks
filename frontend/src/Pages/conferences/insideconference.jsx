@@ -3,6 +3,7 @@ import { getConferenceByRegionAndId } from "./globaldata";
 import "./insideconference.css";
 import Navbar from "../NewNavbar/Navbar";
 import Footer from "../Footer/footer";
+import { ALL_PACKAGES } from "../../data/packages";
 
 const REGION = "north-america";
 const categoryLabels = {
@@ -11,69 +12,6 @@ const categoryLabels = {
   "ai-stem": "AI & STEM",
   business: "Business",
 };
-
-const pricingPlans = [
-  {
-    id: 1,
-    badge: "WYNx Award Winning Talk + Media Coverage",
-    price: "$999",
-    period: "per person",
-    tagline: "Award-winning talk with media coverage",
-    description: "WYNx Award-Winning Talk + Media Coverage Live Interview plus 1 Night Hotel + Abstract Talk Publication in Peercite International Journal of Women Leadership & Mental Health",
-    features: ["Award-Winning Talk slot", "Live media interview coverage", "1 night hotel stay", "Peercite journal publication"],
-    highlight: false,
-  },
-  {
-    id: 2,
-    badge: "Physical Speaker",
-    price: "$899",
-    period: "per person",
-    tagline: "In-person award-winning speaker pass",
-    description: "Physical Speaker Registration + Abstract Talk Publication in Peercite International Journal of Women Leadership & Mental Health",
-    features: ["Physical speaker registration", "Award-Winning Talk slot", "Peercite journal publication", "On-site networking access"],
-    highlight: false,
-  },
-  {
-    id: 3,
-    badge: "Physical Keynote Speaker",
-    price: "$1099",
-    period: "per person",
-    tagline: "Keynote speaker experience with 2-night stay",
-    description: "Physical Speaker Registration + Media Coverage Live Interview + 2 Nights Hotel Accommodation and Abstract Talk Publication in Peercite International Journal of Women Leadership & Mental Health.",
-    features: ["Physical speaker registration", "Award-Winning Talk slot", "2 nights hotel stay", "Peercite journal publication"],
-    highlight: false,
-  },
-  {
-    id: 4,
-    badge: "Tour Trip",
-    price: "$499",
-    period: "per person",
-    tagline: "Photography shoot & on-site experience",
-    description: "WYNx Tour Trip with On-Site Event Photographer capture your experience with a professional photography session at the event venue.",
-    features: ["WYNx Tour Trip access", "On-site event photographer", "Professional photo shoot", "Digital photo delivery"],
-    highlight: false,
-  },
-  {
-    id: 5,
-    badge: "Keynote Virtual Award Winning Talk",
-    price: "$499",
-    period: "per person",
-    tagline: "Keynote Virtual award Winning talk + magazine cover story",
-    description: "Award-Winning Keynote Virtual Talk + Magazine Cover Story + Abstract Talk Publication in Peercite International Journal of Women Leadership & Mental Health",
-    features: ["Virtual Keynote Award-Winning Talk", "Magazine Cover Story feature", "Peercite journal publication", "30-day recording access"],
-    highlight: false,
-  },
-  {
-    id: 6,
-    badge: "Virtual Award Winning Talk",
-    price: "$399",
-    period: "per person",
-    tagline: "Virtual speaker Award Winning Talk",
-    description: "WYNx Virtual Online Speaker Registration with Abstract Talk Publication in Peercite International Journal of Women Leadership & Mental Health",
-    features: ["Virtual Award-Winning Talk", "Online session access", "Peercite journal publication", "Digital conference kit"],
-    highlight: false,
-  },
-];
 
 const SESSION_ICONS = ["◈", "◆", "▲", "●", "◉", "★", "◇", "▶"];
 
@@ -112,9 +50,6 @@ export default function WynxEventDetail() {
   const paragraphs = conf.description
     ? conf.description.split("\n\n").filter(Boolean)
     : [];
-
-  const row1Plans = pricingPlans.slice(0, 3);
-  const row2Plans = pricingPlans.slice(3, 6);
 
   return (
     <div className="wynx-page">
@@ -254,21 +189,21 @@ export default function WynxEventDetail() {
             </div>
 
             <div className="wynx-ed-pricing__grid">
-              {row1Plans.map((plan) => (
+              {ALL_PACKAGES.map((plan) => (
                 <div
                   key={plan.id}
-                  className={`wynx-ed-price-card${plan.highlight ? " wynx-ed-price-card--highlight" : ""}`}
+                  className={`wynx-ed-price-card${plan.badge ? " wynx-ed-price-card--highlight" : ""}`}
                 >
-                  {plan.highlight && (
-                    <span className="wynx-ed-price-card__popular">Most Popular</span>
+                  {plan.badge && (
+                    <span className="wynx-ed-price-card__popular">{plan.badge}</span>
                   )}
-                  <span className="wynx-ed-price-card__badge">{renderBadge(plan.badge)}</span>
+                  <span className="wynx-ed-price-card__badge">{renderBadge(plan.name)}</span>
                   <div className="wynx-ed-price-card__price-row">
-                    <span className="wynx-ed-price-card__price">{plan.price}</span>
-                    <span className="wynx-ed-price-card__period">{plan.period}</span>
+                    <span className="wynx-ed-price-card__price">${plan.price}</span>
+                    <span className="wynx-ed-price-card__period">
+                      {plan.mode === "virtual" ? "virtual · per person" : "in-person · per person"}
+                    </span>
                   </div>
-                  <p className="wynx-ed-price-card__tagline">{plan.tagline}</p>
-                  <p className="wynx-ed-price-card__desc">{plan.description}</p>
                   <ul className="wynx-ed-price-card__features">
                     {plan.features.map((f, i) => (
                       <li key={i} className="wynx-ed-price-card__feature">
@@ -279,43 +214,16 @@ export default function WynxEventDetail() {
                   </ul>
                   <button
                     className="wynx-ed-price-card__btn"
-                    onClick={() => navigate("/awardsnomination")}
+                    onClick={() =>
+                      navigate("/awardsnomination", {
+                        state: {
+                          resumeStep: 1,
+                          resumePackageData: { mode: plan.mode, packageId: plan.id },
+                        },
+                      })
+                    }
                   >
-                    {plan.price === "Custom" ? "Contact Us" : "Get This Pass"}
-                  </button>
-                </div>
-              ))}
-            </div>
-
-            <div className="wynx-ed-pricing__grid-row2">
-              {row2Plans.map((plan) => (
-                <div
-                  key={plan.id}
-                  className={`wynx-ed-price-card${plan.highlight ? " wynx-ed-price-card--highlight" : ""}`}
-                >
-                  {plan.highlight && (
-                    <span className="wynx-ed-price-card__popular">Most Popular</span>
-                  )}
-                  <span className="wynx-ed-price-card__badge">{renderBadge(plan.badge)}</span>
-                  <div className="wynx-ed-price-card__price-row">
-                    <span className="wynx-ed-price-card__price">{plan.price}</span>
-                    <span className="wynx-ed-price-card__period">{plan.period}</span>
-                  </div>
-                  <p className="wynx-ed-price-card__tagline">{plan.tagline}</p>
-                  <p className="wynx-ed-price-card__desc">{plan.description}</p>
-                  <ul className="wynx-ed-price-card__features">
-                    {plan.features.map((f, i) => (
-                      <li key={i} className="wynx-ed-price-card__feature">
-                        <span className="wynx-ed-price-card__check">✓</span>
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    className="wynx-ed-price-card__btn"
-                    onClick={() => navigate("/awardsnomination")}
-                  >
-                    {plan.price === "Custom" ? "Contact Us" : "Get This Pass"}
+                    Get This Pass
                   </button>
                 </div>
               ))}
