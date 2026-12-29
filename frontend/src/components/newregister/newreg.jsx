@@ -379,7 +379,7 @@ const RegisterPage = () => {
   const resumePackage = location.state?.resumePackageData || null;
   const resumeStep = location.state?.resumeStep || 1;
 
-  /* which step is showing: 1 = Personal & Conference, 2 = Package */
+  /* which step is showing: 1 = Package, 2 = Personal & Conference */
   const [step, setStep] = useState(resumeStep);
 
   /* ── Step 1 state ── */
@@ -426,26 +426,17 @@ const RegisterPage = () => {
 
   const upcomingConferences = useMemo(() => getUpcomingConferences(), []);
 
-  /* ── Step 1 → Step 2 ── */
-  const handleContinueToPackage = (e) => {
-    e.preventDefault();
-
-    if (!formData.firstName.trim()) { alert('Please enter your first name.'); return; }
-    if (!formData.lastName.trim()) { alert('Please enter your last name.'); return; }
-    if (!formData.email.trim()) { alert('Please enter your email address.'); return; }
-    if (!formData.phone.trim()) { alert('Please enter your phone number.'); return; }
-    if (!formData.country) { alert('Please select your country.'); return; }
-    if (!formData.conference || !upcomingConferences.some((c) => c.value === formData.conference)) {
-      alert('Please choose an upcoming conference.');
-      return;
-    }
+  /* ── Step 1 → Step 2 (Package → Personal & Conference) ── */
+  const handleContinueToPersonal = () => {
+    if (!mode) { alert('Please choose Physical or Virtual.'); return; }
+    if (!packageId) { alert('Please select a package.'); return; }
 
     setStep(2);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  /* ── Step 2 → Step 1 (back) ── */
-  const handleBackToPersonal = () => {
+  /* ── Step 2 → Step 1 (back to Package) ── */
+  const handleBackToPackage = () => {
     setStep(1);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -525,9 +516,22 @@ const RegisterPage = () => {
   };
 
   /* ── Step 2 → Preview ── */
-  const handleContinueToPreview = () => {
-    if (!mode) { alert('Please choose Physical or Virtual.'); return; }
-    if (!packageId) { alert('Please select a package.'); return; }
+  const handleContinueToPreview = (e) => {
+    if (e && e.preventDefault) e.preventDefault();
+    if (!mode || !selectedPackage) {
+      alert('Please select a package first.');
+      setStep(1);
+      return;
+    }
+    if (!formData.firstName.trim()) { alert('Please enter your first name.'); return; }
+    if (!formData.lastName.trim()) { alert('Please enter your last name.'); return; }
+    if (!formData.email.trim()) { alert('Please enter your email address.'); return; }
+    if (!formData.phone.trim()) { alert('Please enter your phone number.'); return; }
+    if (!formData.country) { alert('Please select your country.'); return; }
+    if (!formData.conference || !upcomingConferences.some((c) => c.value === formData.conference)) {
+      alert('Please choose an upcoming conference.');
+      return;
+    }
 
     const submissionData = { ...formData, phone: `${formData.dialCode} ${formData.phone}`.trim() };
 
@@ -593,7 +597,7 @@ const RegisterPage = () => {
           <div style={styles.formContainer}>
 
             <h1 style={styles.title}>
-              {step === 1 ? 'Register for the Conference' : 'Choose Your Package'}
+              {step === 1 ? 'Choose Your Package' : 'Register for the Conference'}
             </h1>
 
             {/* ── Step indicator (shared) ── */}
@@ -605,14 +609,14 @@ const RegisterPage = () => {
                 }}>
                   {step > 1 ? '✓' : '1'}
                 </span>
-                <span style={step >= 1 ? styles.stepLabelActive : styles.stepLabel}>
-                  Personal &amp; Conference
-                </span>
+                <span style={step >= 1 ? styles.stepLabelActive : styles.stepLabel}>Package</span>
               </div>
               <div style={styles.stepConnector} />
               <div style={styles.stepItem}>
                 <span style={{ ...styles.stepDot, ...(step === 2 ? styles.stepDotActive : {}) }}>2</span>
-                <span style={step === 2 ? styles.stepLabelActive : styles.stepLabel}>Package</span>
+                <span style={step === 2 ? styles.stepLabelActive : styles.stepLabel}>
+                  Personal &amp; Conference
+                </span>
               </div>
               <div style={styles.stepConnector} />
               <div style={styles.stepItem}>
@@ -623,156 +627,8 @@ const RegisterPage = () => {
 
             <div style={styles.eyebrow}>STEP {step} OF 3</div>
 
-            {/* ══════════════════════ STEP 1 ══════════════════════ */}
+            {/* ══════════════════════ STEP 1: PACKAGE ══════════════════════ */}
             {step === 1 && (
-              <>
-                <div style={styles.introContent}>
-                  <div style={styles.liveInterviewBox}>
-                    <h2 style={styles.liveTitle}>🎙️ Don't Miss the Live Interview!</h2>
-                    <p style={styles.liveText}>
-                      We're bringing this feature to life with a live interview featuring incredible women.
-                      They'll share their journeys, challenges, and insights on breaking barriers in their industries.
-                      Stay tuned for details!
-                    </p>
-                  </div>
-
-                  <div style={styles.magazineBox}>
-                    <h3 style={styles.magazineTitle}>Explore the WINSPIRE Magazine Online</h3>
-                    <p style={styles.magazineText}>
-                      This is just one of the many powerful stories featured in <strong>WINSPIRE Magazine Volumes</strong>.
-                    </p>
-                    <a href="https://www.winspire.live/" target="_blank" rel="noopener noreferrer" style={styles.exploreButton}>Explore</a>
-                  </div>
-                </div>
-
-                {/* Name */}
-                <div style={styles.fieldRow}>
-                  <div style={styles.fieldColumn}>
-                    <div style={styles.fieldLabel}>First Name *</div>
-                    <input
-                      type="text" name="firstName" placeholder="First Name"
-                      value={formData.firstName} onChange={handleInputChange}
-                      style={styles.inputField}
-                    />
-                  </div>
-                  <div style={styles.fieldColumn}>
-                    <div style={styles.fieldLabel}>Last Name *</div>
-                    <input
-                      type="text" name="lastName" placeholder="Last Name"
-                      value={formData.lastName} onChange={handleInputChange}
-                      style={styles.inputField}
-                    />
-                  </div>
-                </div>
-
-                {/* Email */}
-                <div style={styles.fieldGroup}>
-                  <div style={styles.fieldLabel}>Email Address *</div>
-                  <input
-                    type="email" name="email" placeholder="you@example.com"
-                    value={formData.email} onChange={handleInputChange}
-                    style={styles.inputField}
-                  />
-                </div>
-
-                {/* Phone */}
-                <div style={styles.fieldGroup}>
-                  <div style={styles.fieldLabel}>Phone Number *</div>
-                  <div style={styles.phoneRow}>
-                    <div style={{ flex: '0 0 190px' }}>
-                      <SearchableSelect
-                        options={DIAL_CODES.map((d) => ({ value: d.code + '|' + d.country, label: `${d.code}  ${d.country}` }))}
-                        value={formData.dialCode ? formData.dialCode + '|' + formData.dialCountry : ''}
-                        displayValue={formData.dialCode}
-                        placeholder="Code"
-                        onChange={(val) => {
-                          const [code, country] = val.split('|');
-                          setFormData(prev => ({ ...prev, dialCode: code, dialCountry: country }));
-                        }}
-                      />
-                    </div>
-                    <input
-                      type="tel" name="phone" placeholder="Phone number"
-                      value={formData.phone} onChange={handleInputChange}
-                      style={styles.phoneNumberInput}
-                    />
-                  </div>
-                </div>
-
-                {/* Country & Designation */}
-                <div style={styles.fieldRow}>
-                  <div style={styles.fieldColumn}>
-                    <div style={styles.fieldLabel}>Country *</div>
-                    <SearchableSelect
-                      options={COUNTRIES.map((c) => ({ value: c, label: c }))}
-                      value={formData.country}
-                      displayValue={formData.country}
-                      placeholder="Select your country"
-                      onChange={(val) => handleSelectChange('country', val)}
-                    />
-                  </div>
-                  <div style={styles.fieldColumn}>
-                    <div style={styles.fieldLabel}>Designation / Role</div>
-                    <input
-                      type="text" name="designation" placeholder="e.g. CEO, Founder, Director"
-                      value={formData.designation} onChange={handleInputChange}
-                      style={styles.inputField}
-                    />
-                  </div>
-                </div>
-
-                {/* Choose Conference */}
-                <div style={styles.fieldGroup}>
-                  <div style={styles.fieldLabel}>Choose Conference *</div>
-                  <select
-                    name="conference" value={formData.conference}
-                    onChange={handleInputChange} style={styles.selectField}
-                  >
-                    <option value="">Select a conference</option>
-                    {upcomingConferences.map((c) => (
-                      <option key={c.value} value={c.value}>{c.label}</option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Company */}
-                <div style={styles.fieldGroup}>
-                  <div style={styles.fieldLabel}>Company / Organization</div>
-                  <input
-                    type="text" name="company" placeholder="Your company or organization"
-                    value={formData.company} onChange={handleInputChange}
-                    style={styles.inputField}
-                  />
-                </div>
-
-                {/* LinkedIn & Facebook */}
-                <div style={styles.fieldRow}>
-                  <div style={styles.fieldColumn}>
-                    <div style={styles.fieldLabel}>LinkedIn Profile</div>
-                    <input
-                      type="url" name="linkedin" placeholder="https://linkedin.com/in/yourname"
-                      value={formData.linkedin} onChange={handleInputChange}
-                      style={styles.inputField}
-                    />
-                  </div>
-                  <div style={styles.fieldColumn}>
-                    <div style={styles.fieldLabel}>Facebook Profile</div>
-                    <input
-                      type="url" name="facebook" placeholder="https://facebook.com/yourname"
-                      value={formData.facebook} onChange={handleInputChange}
-                      style={styles.inputField}
-                    />
-                  </div>
-                </div>
-
-                <button type="button" onClick={handleContinueToPackage} style={styles.applyButton}>
-                  Continue to Nextpage →
-                </button>
-              </>
-            )}
-
-            {/* ══════════════════════ STEP 2 ══════════════════════ */}
-            {step === 2 && (
               <>
                 {/* Participation type */}
                 <div style={styles.sectionDivider}><span>PARTICIPATION TYPE</span></div>
@@ -927,10 +783,158 @@ const RegisterPage = () => {
                   <div style={styles.totalAmount}>${total}</div>
                 </div>
 
+                <button type="button" onClick={handleContinueToPersonal} style={styles.applyButton}>
+                  Continue to Personal Details →
+                </button>
+              </>
+            )}
+
+            {/* ══════════════════════ STEP 2: PERSONAL & CONFERENCE ══════════════════════ */}
+            {step === 2 && (
+              <>
+                <div style={styles.introContent}>
+                  <div style={styles.liveInterviewBox}>
+                    <h2 style={styles.liveTitle}>🎙️ Don't Miss the Live Interview!</h2>
+                    <p style={styles.liveText}>
+                      We're bringing this feature to life with a live interview featuring incredible women.
+                      They'll share their journeys, challenges, and insights on breaking barriers in their industries.
+                      Stay tuned for details!
+                    </p>
+                  </div>
+
+                  <div style={styles.magazineBox}>
+                    <h3 style={styles.magazineTitle}>Explore the WINSPIRE Magazine Online</h3>
+                    <p style={styles.magazineText}>
+                      This is just one of the many powerful stories featured in <strong>WINSPIRE Magazine Volumes</strong>.
+                    </p>
+                    <a href="https://www.winspire.live/" target="_blank" rel="noopener noreferrer" style={styles.exploreButton}>Explore</a>
+                  </div>
+                </div>
+
+                {/* Name */}
+                <div style={styles.fieldRow}>
+                  <div style={styles.fieldColumn}>
+                    <div style={styles.fieldLabel}>First Name *</div>
+                    <input
+                      type="text" name="firstName" placeholder="First Name"
+                      value={formData.firstName} onChange={handleInputChange}
+                      style={styles.inputField}
+                    />
+                  </div>
+                  <div style={styles.fieldColumn}>
+                    <div style={styles.fieldLabel}>Last Name *</div>
+                    <input
+                      type="text" name="lastName" placeholder="Last Name"
+                      value={formData.lastName} onChange={handleInputChange}
+                      style={styles.inputField}
+                    />
+                  </div>
+                </div>
+
+                {/* Email */}
+                <div style={styles.fieldGroup}>
+                  <div style={styles.fieldLabel}>Email Address *</div>
+                  <input
+                    type="email" name="email" placeholder="you@example.com"
+                    value={formData.email} onChange={handleInputChange}
+                    style={styles.inputField}
+                  />
+                </div>
+
+                {/* Phone */}
+                <div style={styles.fieldGroup}>
+                  <div style={styles.fieldLabel}>Phone Number *</div>
+                  <div style={styles.phoneRow}>
+                    <div style={{ flex: '0 0 190px' }}>
+                      <SearchableSelect
+                        options={DIAL_CODES.map((d) => ({ value: d.code + '|' + d.country, label: `${d.code}  ${d.country}` }))}
+                        value={formData.dialCode ? formData.dialCode + '|' + formData.dialCountry : ''}
+                        displayValue={formData.dialCode}
+                        placeholder="Code"
+                        onChange={(val) => {
+                          const [code, country] = val.split('|');
+                          setFormData(prev => ({ ...prev, dialCode: code, dialCountry: country }));
+                        }}
+                      />
+                    </div>
+                    <input
+                      type="tel" name="phone" placeholder="Phone number"
+                      value={formData.phone} onChange={handleInputChange}
+                      style={styles.phoneNumberInput}
+                    />
+                  </div>
+                </div>
+
+                {/* Country & Designation */}
+                <div style={styles.fieldRow}>
+                  <div style={styles.fieldColumn}>
+                    <div style={styles.fieldLabel}>Country *</div>
+                    <SearchableSelect
+                      options={COUNTRIES.map((c) => ({ value: c, label: c }))}
+                      value={formData.country}
+                      displayValue={formData.country}
+                      placeholder="Select your country"
+                      onChange={(val) => handleSelectChange('country', val)}
+                    />
+                  </div>
+                  <div style={styles.fieldColumn}>
+                    <div style={styles.fieldLabel}>Designation / Role</div>
+                    <input
+                      type="text" name="designation" placeholder="e.g. CEO, Founder, Director"
+                      value={formData.designation} onChange={handleInputChange}
+                      style={styles.inputField}
+                    />
+                  </div>
+                </div>
+
+                {/* Choose Conference */}
+                <div style={styles.fieldGroup}>
+                  <div style={styles.fieldLabel}>Choose Conference *</div>
+                  <select
+                    name="conference" value={formData.conference}
+                    onChange={handleInputChange} style={styles.selectField}
+                  >
+                    <option value="">Select a conference</option>
+                    {upcomingConferences.map((c) => (
+                      <option key={c.value} value={c.value}>{c.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Company */}
+                <div style={styles.fieldGroup}>
+                  <div style={styles.fieldLabel}>Company / Organization</div>
+                  <input
+                    type="text" name="company" placeholder="Your company or organization"
+                    value={formData.company} onChange={handleInputChange}
+                    style={styles.inputField}
+                  />
+                </div>
+
+                {/* LinkedIn & Facebook */}
+                <div style={styles.fieldRow}>
+                  <div style={styles.fieldColumn}>
+                    <div style={styles.fieldLabel}>LinkedIn Profile</div>
+                    <input
+                      type="url" name="linkedin" placeholder="https://linkedin.com/in/yourname"
+                      value={formData.linkedin} onChange={handleInputChange}
+                      style={styles.inputField}
+                    />
+                  </div>
+                  <div style={styles.fieldColumn}>
+                    <div style={styles.fieldLabel}>Facebook Profile</div>
+                    <input
+                      type="url" name="facebook" placeholder="https://facebook.com/yourname"
+                      value={formData.facebook} onChange={handleInputChange}
+                      style={styles.inputField}
+                    />
+                  </div>
+                </div>
+
                 {/* Nav buttons */}
                 <div style={styles.navRow}>
-                  <button style={styles.backBtn} onClick={handleBackToPersonal}>← Back</button>
-                  <button style={styles.continueBtn} onClick={handleContinueToPreview}>CONTINUE →</button>
+                  <button type="button" style={styles.backBtn} onClick={handleBackToPackage}>← Back</button>
+                  <button type="button" style={styles.continueBtn} onClick={handleContinueToPreview}>CONTINUE →</button>
                 </div>
 
                 <div style={styles.legalNote}>
