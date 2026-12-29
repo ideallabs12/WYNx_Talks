@@ -168,6 +168,53 @@ const PHYSICAL_PACKAGES = [
       'Digital photo delivery',
     ],
   },
+  {
+    id: 'attendee-registration',
+    badge: '',
+    name: 'Attendee Registration (Without Stay)',
+    price: 399,
+    features: [
+      'Attendee pass for all physical keynotes and panels',
+      'Full networking access and conference handbook',
+      'Lunch and refreshments included',
+    ],
+  },
+  {
+    id: 'attendee-1night',
+    badge: '',
+    name: 'Physical Attendee Registration + 1 Night Stay',
+    price: 599,
+    features: [
+      'Attendee pass for all physical keynotes and panels',
+      '1 Night Hotel accommodation at venue',
+      'Full networking access and conference handbook',
+      'Lunch and refreshments included',
+    ],
+  },
+  {
+    id: 'attendee-2nights',
+    badge: '',
+    name: 'Physical Attendee Registration + 2 Nights Stay',
+    price: 699,
+    features: [
+      'Attendee pass for all physical keynotes and panels',
+      '2 Nights Hotel accommodation at venue',
+      'Full networking access and conference handbook',
+      'Lunch and refreshments included',
+    ],
+  },
+  {
+    id: 'attendee-3nights',
+    badge: '',
+    name: 'Physical Attendee Registration + 3 Nights Stay',
+    price: 799,
+    features: [
+      'Attendee pass for all physical keynotes and panels',
+      '3 Nights Hotel accommodation at venue',
+      'Full networking access and conference handbook',
+      'Lunch and refreshments included',
+    ],
+  },
 ];
 
 const VIRTUAL_PACKAGES = [
@@ -203,6 +250,17 @@ const VIRTUAL_PACKAGES = [
       // 'Exclusive keynote certification',
       // 'Lead handover networking sessions',
       // 'Hosted on Airmeet with custom presentation suite',
+    ],
+  },
+  {
+    id: 'virtual-attendee',
+    badge: '',
+    name: 'Virtual Attendee Registration',
+    price: 299,
+    features: [
+      'Virtual attendee pass for all online keynotes and panels',
+      'Interactive Q&A and digital networking access',
+      'Digital conference handbook and participation certificate',
     ],
   },
 ];
@@ -405,9 +463,7 @@ const RegisterPage = () => {
     if (!formData.email.trim()) { alert('Please enter your email address.'); return; }
     if (!formData.phone.trim()) { alert('Please enter your phone number.'); return; }
     if (!formData.country) { alert('Please select your country.'); return; }
-    if (!formData.designation.trim()) { alert('Please enter your designation / role.'); return; }
     if (!formData.conference) { alert('Please choose a conference.'); return; }
-    if (!formData.company.trim()) { alert('Please enter your company / organization.'); return; }
 
     setStep(2);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -681,7 +737,7 @@ const RegisterPage = () => {
                     />
                   </div>
                   <div style={styles.fieldColumn}>
-                    <div style={styles.fieldLabel}>Designation / Role *</div>
+                    <div style={styles.fieldLabel}>Designation / Role</div>
                     <input
                       type="text" name="designation" placeholder="e.g. CEO, Founder, Director"
                       value={formData.designation} onChange={handleInputChange}
@@ -706,7 +762,7 @@ const RegisterPage = () => {
 
                 {/* Company */}
                 <div style={styles.fieldGroup}>
-                  <div style={styles.fieldLabel}>Company / Organization *</div>
+                  <div style={styles.fieldLabel}>Company / Organization</div>
                   <input
                     type="text" name="company" placeholder="Your company or organization"
                     value={formData.company} onChange={handleInputChange}
