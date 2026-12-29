@@ -103,18 +103,23 @@ const DIAL_CODES = [
   { code: '+260', country: 'Zambia' }, { code: '+263', country: 'Zimbabwe' }
 ];
 
-const CONFERENCES = [
-  'ASCEND 2026: Rise of Next-Gen Women Leaders in Power, Purpose & Wellbeing - November 09-15, 2026 | Toronto, Canada',
-  'ARAB WOMEN Hi-RISE CONCLAVE - November 23-29, 2026 | Dubai, UAE',
-  "International Women's Day Conclave: A Global Movement for Women's Empowerment & Mental Wellbeing - March 08–14, 2027 | Paris, France",
-  'QUANTUM Next Gen Women Leadership & Mental Health Conclave 2027 - March 08-14, 2027 | New York, USA',
-  'Quantum Tech Women Leadership, AI Health Conclave - May 09-15, 2027 | Tokyo, Japan',
-  'Gen-Xer Women Empowerment & Mental Health Conclave - September 05-11, 2027 | Miami/Florida, USA',
-  'ARAB WOMEN Hi-RISE CONCLAVE - November 07-13, 2027 | Dubai, UAE',
-].map(item => ({
-  value: item,
-  label: item,
-}));
+const ALL_CONFERENCES = [
+  { label: 'ASCEND 2026: Rise of Next-Gen Women Leaders in Power, Purpose & Wellbeing - November 09-15, 2026 | Toronto, Canada', endDate: '2026-11-15' },
+  { label: 'ARAB WOMEN Hi-RISE CONCLAVE - November 23-29, 2026 | Dubai, UAE', endDate: '2026-11-29' },
+  { label: "International Women's Day Conclave: A Global Movement for Women's Empowerment & Mental Wellbeing - March 08–14, 2027 | Paris, France", endDate: '2027-03-14' },
+  { label: 'QUANTUM Next Gen Women Leadership & Mental Health Conclave 2027 - March 08-14, 2027 | New York, USA', endDate: '2027-03-14' },
+  { label: 'Quantum Tech Women Leadership, AI Health Conclave - May 09-15, 2027 | Tokyo, Japan', endDate: '2027-05-15' },
+  { label: 'Gen-Xer Women Empowerment & Mental Health Conclave - September 05-11, 2027 | Miami/Florida, USA', endDate: '2027-09-11' },
+  { label: 'ARAB WOMEN Hi-RISE CONCLAVE - November 07-13, 2027 | Dubai, UAE', endDate: '2027-11-13' },
+];
+
+const getUpcomingConferences = () => {
+  const now = new Date();
+  const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  return ALL_CONFERENCES
+    .filter((c) => c.endDate >= todayStr)
+    .map((c) => ({ value: c.label, label: c.label }));
+};
 
 
 const PHYSICAL_PACKAGES = [
@@ -171,46 +176,10 @@ const PHYSICAL_PACKAGES = [
   {
     id: 'attendee-registration',
     badge: '',
-    name: 'Attendee Registration (Without Stay)',
+    name: 'Attendee Registration',
     price: 399,
     features: [
       'Attendee pass for all physical keynotes and panels',
-      'Full networking access and conference handbook',
-      'Lunch and refreshments included',
-    ],
-  },
-  {
-    id: 'attendee-1night',
-    badge: '',
-    name: 'Physical Attendee Registration + 1 Night Stay',
-    price: 599,
-    features: [
-      'Attendee pass for all physical keynotes and panels',
-      '1 Night Hotel accommodation at venue',
-      'Full networking access and conference handbook',
-      'Lunch and refreshments included',
-    ],
-  },
-  {
-    id: 'attendee-2nights',
-    badge: '',
-    name: 'Physical Attendee Registration + 2 Nights Stay',
-    price: 699,
-    features: [
-      'Attendee pass for all physical keynotes and panels',
-      '2 Nights Hotel accommodation at venue',
-      'Full networking access and conference handbook',
-      'Lunch and refreshments included',
-    ],
-  },
-  {
-    id: 'attendee-3nights',
-    badge: '',
-    name: 'Physical Attendee Registration + 3 Nights Stay',
-    price: 799,
-    features: [
-      'Attendee pass for all physical keynotes and panels',
-      '3 Nights Hotel accommodation at venue',
       'Full networking access and conference handbook',
       'Lunch and refreshments included',
     ],
@@ -454,6 +423,8 @@ const RegisterPage = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
+  const upcomingConferences = useMemo(() => getUpcomingConferences(), []);
+
   /* ── Step 1 → Step 2 ── */
   const handleContinueToPackage = (e) => {
     e.preventDefault();
@@ -463,7 +434,10 @@ const RegisterPage = () => {
     if (!formData.email.trim()) { alert('Please enter your email address.'); return; }
     if (!formData.phone.trim()) { alert('Please enter your phone number.'); return; }
     if (!formData.country) { alert('Please select your country.'); return; }
-    if (!formData.conference) { alert('Please choose a conference.'); return; }
+    if (!formData.conference || !upcomingConferences.some((c) => c.value === formData.conference)) {
+      alert('Please choose an upcoming conference.');
+      return;
+    }
 
     setStep(2);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -754,7 +728,7 @@ const RegisterPage = () => {
                     onChange={handleInputChange} style={styles.selectField}
                   >
                     <option value="">Select a conference</option>
-                    {CONFERENCES.map((c) => (
+                    {upcomingConferences.map((c) => (
                       <option key={c.value} value={c.value}>{c.label}</option>
                     ))}
                   </select>
