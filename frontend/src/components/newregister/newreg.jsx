@@ -112,12 +112,12 @@ const DIAL_CODES = [
 const ALL_CONFERENCES = [
   { label: 'ASCEND 2026: Rise of Next-Gen Women Leaders in Power, Purpose & Wellbeing - November 09-15, 2026 | Toronto, Canada', endDate: '2026-11-15' },
   { label: 'ARAB WOMEN Hi-RISE CONCLAVE - November 23-29, 2026 | Dubai, UAE', endDate: '2026-11-29' },
-  { label: "International Women's Day Conclave: A Global Movement for Women's Empowerment & Mental Wellbeing - March 08–14, 2027 | Paris, France", endDate: '2027-03-14' },
-  { label: 'QUANTUM Next Gen Women Leadership & Mental Health Conclave 2027 - March 08-14, 2027 | New York, USA', endDate: '2027-03-14' },
-  { label: 'Quantum Tech Women Leadership, AI Health Conclave - May 09-15, 2027 | Tokyo, Japan', endDate: '2027-05-15' },
+  { label: "International Women's Day Conclave: A Global Movement for Women's Empowerment & Mental Wellbeing - March 08–12, 2027 | Paris, France", endDate: '2027-03-12' },
+  { label: 'QUANTUM Next Gen Women Leadership & Mental Health Conclave 2027 - March 08-12, 2027 | New York, USA', endDate: '2027-03-12' },
+  { label: 'Quantum Tech Women Leadership, AI Health Conclave - May 09-13, 2027 | Tokyo, Japan', endDate: '2027-05-13' },
   { label: 'ASCEND 2027: Rise of Next-Gen Women Leaders in Power, Purpose & Wellbeing - May 11-12, 2027 | Toronto, Canada', endDate: '2027-05-12' },
-  { label: 'Gen-Xer Women Empowerment & Mental Health Conclave - September 05-11, 2027 | Miami/Florida, USA', endDate: '2027-09-11' },
-  { label: 'ARAB WOMEN Hi-RISE CONCLAVE - November 07-13, 2027 | Dubai, UAE', endDate: '2027-11-13' },
+  { label: 'Gen-Xer Women Empowerment & Mental Health Conclave - September 05-09, 2027 | Miami/Florida, USA', endDate: '2027-09-09' },
+  { label: 'ARAB WOMEN Hi-RISE CONCLAVE - November 07-11, 2027 | Dubai, UAE', endDate: '2027-11-11' },
 ];
 
 const getUpcomingConferences = () => {

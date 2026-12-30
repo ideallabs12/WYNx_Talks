@@ -51,13 +51,13 @@ const AGENDA_DATA = {
   'wynx-02': {
     name: 'Paris Conclave',
     location: 'Paris, France',
-    headerDates: 'March 08-12, 2026',
+    headerDates: 'March 08-12, 2027',
     tabs: [
       {
         id: 'day-1',
         title: 'International Women’s Day 2027',
         mode: 'IN-PERSON & VIRTUAL PARTICIPATION',
-        dateText: 'March 08-12, 2026',
+        dateText: 'March 08-12, 2027',
         image: parisDay1,
       },
     ],

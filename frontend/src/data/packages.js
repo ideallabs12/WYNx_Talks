@@ -72,6 +72,23 @@ export const PHYSICAL_PACKAGES = [
       'Profile promotion on our website and social media platforms, including YouTube',
     ],
   },
+  {
+    id: 'exhibitor',
+    mode: 'physical',
+    badge: '',
+    name: 'Exhibitor Registration',
+    price: 1899,
+    features: [
+      'Standard presentation slot + Exhibitor Booth space',
+      'Logo and company profile featured on conference media',
+      '2 representative passes included',
+      'Access to sponsor VIP networking sessions',
+      "Inclusion of your company's Flyer/Logo in the conference bags",
+      'Exclusive online promotion on all our social Networking Sites for one year',
+      'Brand briefing at the opening and closing ceremonies',
+      'Exhibition Booth of approximately 3*3 Sq.m',
+    ],
+  },
 ];
 
 export const VIRTUAL_PACKAGES = [
