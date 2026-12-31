@@ -217,12 +217,13 @@ const Contact = mongoose.model("Contact", contactSchema);
 
 /* ─── Coupon schema ─────────────────────────────────────────── */
 const couponSchema = new mongoose.Schema({
-  code:      { type: String, required: true, unique: true, trim: true, uppercase: true },
-  amountOff: { type: Number, required: true, min: 0 },
-  active:    { type: Boolean, default: true },
-  maxUses:   { type: Number, default: null },
-  usedCount: { type: Number, default: 0 },
-  expiresAt: { type: Date, default: null },
+  code:            { type: String, required: true, unique: true, trim: true, uppercase: true },
+  amountOff:       { type: Number, required: true, min: 0 },
+  active:          { type: Boolean, default: true },
+  maxUses:         { type: Number, default: null },
+  usedCount:       { type: Number, default: 0 },
+  expiresAt:       { type: Date, default: null },
+  allowedPackages: { type: [String], default: [] },
 }, { collection: "coupons" });
 
 const Coupon = mongoose.model("Coupon", couponSchema);
@@ -312,7 +313,7 @@ app.post("/api/save-transaction", async (req, res) => {
 
 /* ─── POST /api/validate-coupon ─────────────────────────────── */
 app.post("/api/validate-coupon", async (req, res) => {
-  const { code } = req.body;
+  const { code, packageId } = req.body;
 
   if (!code || typeof code !== "string" || !code.trim()) {
     return res.status(400).json({ valid: false, error: "Please enter a coupon code." });
@@ -336,6 +337,21 @@ app.post("/api/validate-coupon", async (req, res) => {
       (coupon.usedCount || 0) >= coupon.maxUses
     ) {
       return res.status(400).json({ valid: false, error: "This coupon code has already been used." });
+    }
+
+    if (Array.isArray(coupon.allowedPackages) && coupon.allowedPackages.length > 0) {
+      if (!packageId) {
+        return res.status(400).json({
+          valid: false,
+          error: "Please select a package before applying this coupon.",
+        });
+      }
+      if (!coupon.allowedPackages.includes(packageId)) {
+        return res.status(400).json({
+          valid: false,
+          error: "This coupon code is not valid for the selected package.",
+        });
+      }
     }
 
     res.json({
