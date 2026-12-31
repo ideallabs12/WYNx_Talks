@@ -360,6 +360,15 @@ const RegisterPage = () => {
     setCouponMessage('');
   };
 
+  const handlePackageSelect = (newPackageId) => {
+    setPackageId(newPackageId);
+    if (newPackageId !== packageId && appliedCoupon) {
+      setAppliedCoupon(null);
+      setAppliedDiscount(0);
+      setCouponMessage('Package changed — please re-apply your coupon.');
+    }
+  };
+
   /* ── Coupon handlers ── */
   const handleApplyCoupon = async () => {
     const code = couponInput.trim().toUpperCase();
@@ -376,7 +385,7 @@ const RegisterPage = () => {
       const res = await fetch(`${API_BASE}/api/validate-coupon`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code }),
+        body: JSON.stringify({ code, packageId }),
       });
       const data = await res.json();
 
@@ -553,7 +562,7 @@ const RegisterPage = () => {
                         <div
                           key={p.id}
                           style={{ ...styles.pkgCard, ...(packageId === p.id ? styles.pkgCardActive : {}) }}
-                          onClick={() => setPackageId(p.id)}
+                          onClick={() => handlePackageSelect(p.id)}
                         >
                           {p.badge && <div style={styles.pkgBadge}>{p.badge}</div>}
                           <div style={styles.pkgHeader}>
